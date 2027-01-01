@@ -101,6 +101,29 @@ details>div{padding:0 16px 16px}
 #install button,.ghost{min-height:44px;border-radius:12px;border:1px solid var(--soft);background:transparent;padding:0 16px;font-size:15px;white-space:nowrap}
 .ghost:disabled{opacity:.5}
 
+/* meditation and sound */
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.mrow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);line-height:1.3;transition:transform .25s var(--ease)}
+.mrow:active{transform:scale(.98)}
+.mrow b{display:block;font-size:17px;font-weight:700}.mrow .small{font-size:14px;color:var(--soft);font-weight:400}
+.mico{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--fill)}
+.mico svg{width:36px;height:36px}.mico path,.mico circle{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.mico .hot{stroke:var(--acc)}
+.band .mico{width:auto;height:120px;background:transparent}.band .mico svg{width:96px;height:96px}
+.snd{border:1px solid var(--line);border-radius:14px;padding:4px 14px 14px;margin:14px 0}
+.card .snd{border:0;padding:0;margin:0}
+.snd .line{display:flex;gap:8px;align-items:center}.snd .line select,.snd .line input{flex:1;min-width:0}
+.apps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.apps a{display:grid;place-items:center;text-decoration:none;color:var(--ink);font-weight:600}
+#stage.med #ref,#stage.med #blind,#stage.med #guide,#stage.med #skip{display:none}
+#stage.med #bot{top:84px;grid-template-rows:1fr auto auto;align-items:center;background:none}
+#stage.med #ring{width:min(58vw,38vh,300px);transform:scale(var(--sz,1));transition:transform var(--ph,1s) ease-in-out}
+#stage.med.breath #ring{animation:none;transform:none}
+#stage.med #num{font-size:min(15vw,10vh,76px);font-weight:600}
+#stage.med #sub{font-size:18px}#stage.med #sub:empty{display:none}
+#stage.med #cue{display:grid;place-items:center;min-height:4em;padding:0 12px}
+#stage.med #ring circle+circle{transition:none}
+#ctl #music[aria-pressed=false]{opacity:.6}
+
 /* progress */
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .nums div{display:grid;align-content:start}
@@ -159,7 +182,7 @@ details>div{padding:0 16px 16px}
 #msg{color:var(--acc);font-weight:600;margin:8px 0 0;font-size:15px;line-height:1.35}
 #msg:empty{display:none}
 .f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
-input[type=text],select{width:100%;min-height:48px;font:16px Mukta,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:12px;padding:0 12px}
+input:is([type=text],[type=url]),select{width:100%;min-height:48px;font:16px Mukta,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:12px;padding:0 12px}
 .stepper{display:flex;align-items:center;gap:2px;flex:none}
 .stepper b{min-width:4.2em;text-align:center;font-size:15px}
 .ib{width:44px;height:44px;border-radius:12px;border:0;background:var(--fill);font-size:20px;line-height:1;flex:none}
@@ -230,7 +253,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #cue{font-size:clamp(19px,4.8vmin,28px);line-height:1.25;font-weight:600;min-height:2.5em;text-align:center;text-wrap:balance;max-width:26em}
 #cue.in{animation:rise .35s var(--ease)}
 #cue.long{font-size:17px;line-height:1.35}
-#ctl{display:flex;gap:8px;justify-content:center;width:100%;max-width:460px;text-shadow:none}
+#ctl{display:flex;gap:6px;justify-content:center;width:100%;max-width:460px;text-shadow:none}
 #ctl button{flex:1;display:grid;justify-items:center;gap:3px;min-height:56px;padding:6px 2px;border:0;border-radius:14px;background:#fff8e81f;font-size:13px;transition:transform .2s var(--ease),background .2s}
 #ctl button:active{transform:scale(.92);background:#fff8e83d}
 #ctl button[hidden]{display:none}
@@ -264,6 +287,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   #ring{width:34vmin}#num{font-size:15vmin}
   #cue{text-align:left;min-height:0}
   #stage[data-kind=frame] #cue{text-align:center}
+  #stage.med #bot{top:60px;grid-template-rows:1fr auto;grid-template-columns:auto 1fr}#stage.med #ring{width:44vh}#stage.med #num{font-size:13vh}
   #ctl{grid-column:1/-1;justify-self:center}#ctl button{min-height:48px;grid-auto-flow:column;align-items:center;gap:6px}
   #guide{inset:20% 5% 30%}#blind{inset:70px 24px 48%}
   #intro{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"f n" "f t" "f s" "f h" "f b" "f g";column-gap:28px;justify-items:start;text-align:left;padding:16px max(22px,env(safe-area-inset-right)) 70px max(22px,env(safe-area-inset-left))}
@@ -312,6 +336,13 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
     <div id="install" class="card" hidden><span class="small" id="install-t">Add Sthira to your home screen. It then opens full screen and works offline.</span><button id="install-b">Install</button></div>
     <p class="small soft">This is a practice guide, not a teacher or medical advice. Move gently and stop if anything hurts.</p>
   </section>
+  <section id="t-meditate" hidden>
+    <div class="hrow"><h1>Meditate</h1></div>
+    <div id="med"></div>
+    <h2>Background sound</h2>
+    <div class="card"><div class="snd" data-for="med"></div></div>
+    <p class="small soft">Meditation can support wellbeing but does not replace medical care. If a practice makes you feel worse, stop and open your eyes.</p>
+  </section>
   <section id="t-progress" hidden></section>
   <section id="t-settings" hidden>
     <div class="hrow"><h1>Settings</h1></div>
@@ -326,7 +357,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
       <div class="seg" id="rate" role="radiogroup" aria-labelledby="rate-l"></div>
       <div class="row" style="margin-top:6px"><button class="ghost" id="v-test">Test voice</button></div>
       <p class="small" id="v-note" role="status" style="margin:8px 0 0;color:var(--acc);font-weight:600"></p>
-      <p class="small soft" style="margin:8px 0 0">No sound? Check the Sound button in the session is not on Muted, turn up the media volume and switch off silent mode.</p>
+      <p class="small soft" style="margin:8px 0 0">No sound? Check the Voice button in the session is not on Muted, turn up the media volume and switch off silent mode.</p>
     </div>
     <div class="card">
       <h2>Coaching</h2>
@@ -363,6 +394,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 </div></main>
 <nav id="tabs" aria-label="Main">
   <button data-tab="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="2.5"/><path d="M12 10v5M12 11l-5 4M12 11l5 4M4 20c3-4 13-4 16 0z"/></svg>Practice</button>
+  <button data-tab="meditate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19c-5 0-8-3-9-7 3 0 5 1 6 2-1-3 1-7 3-9 2 2 4 6 3 9 1-1 3-2 6-2-1 4-4 7-9 7z"/></svg>Meditate</button>
   <button data-tab="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></svg>Progress</button>
   <button data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>Settings</button>
 </nav>
@@ -410,7 +442,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
     <div id="ctl">
       <button id="pause"><svg viewBox="0 0 24 24"><path id="pause-i" d="M8 5v14M16 5v14"/></svg><span id="pause-t">Pause</span></button>
       <button id="skip"><svg viewBox="0 0 24 24"><path d="M6 5l9 7-9 7zM18 5v14"/></svg><span>Skip</span></button>
-      <button id="voice"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="voice-i" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg><span id="voice-t">Sound</span></button>
+      <button id="voice"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="voice-i" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg><span id="voice-t">Voice</span></button>
+      <button id="music" hidden><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Music</span></button>
       <button id="flip"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0113.7-5.7L20 8M20 4v4h-4M20 12a8 8 0 01-13.7 5.7L4 16M4 20v-4h4"/></svg><span>Flip</span></button>
       <button id="end"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span>End</span></button>
     </div>
@@ -438,6 +471,8 @@ import { hi } from './hi.js'
 import { VoicePack } from './voice.js'
 import { cleanData, merge, toCSV, summary, balance, trends, say as sayTrend, suggest, weekLine } from './progress.js'
 import { Drive } from './drive.js'
+import { MEDITATIONS, Meditation, buildMeditation, isMed } from './meditate.js'
+import { Music, TRACKS, APPS, bowl, cleanLink } from './music.js'
 import { GOOGLE_CLIENT_ID } from './config.js'
 {
 const $ = id => document.getElementById(id)
@@ -491,7 +526,7 @@ function showProgress() {
   const how = '<p class="small soft" style="margin:12px 0 0">Measured by the camera, so treat small changes as noise. A trend needs 6 sessions with the same pose, and keeping the phone in the same spot helps.</p>'
   el.innerHTML = `<div class="hrow"><h1>Progress</h1></div>
     <div class="card"><div class="nums"><div><strong>${s.days} / ${goal}</strong><span>days this week</span></div><div><strong>${s.min}</strong><span>min this week</span></div><div><strong>${streak()}</strong><span>day streak</span></div></div>
-      <p class="soft" style="margin:10px 0 0">${weekLine(s)}</p></div>
+      <p class="soft" style="margin:10px 0 0">${weekLine(s)}</p>${s.still ? `<p class="soft" style="margin:2px 0 0">${s.still} min of it meditation.</p>` : ''}</div>
     <div class="card"><h2>Minutes per week</h2><div class="bars" role="img" aria-label="Minutes per week: ${s.weeks.map(w => esc(date(w.from, { day: 'numeric', month: 'short' })) + ' ' + w.min).join(', ')}">${s.weeks.map(w => `<div>${w.min || ''}<i style="height:${Math.round(w.min / max * 82)}%"></i></div>`).join('')}</div>
       <div class="wk" aria-hidden="true">${s.weeks.map((w, i) => `<span>${i % 2 ? esc(date(w.from, { day: 'numeric', month: 'short' })) : ''}</span>`).join('')}</div></div>
     ${changed.length ? `<div class="card"><h2>What has changed</h2>${changed.map(t => row(t, moved(t))).join('')}${how}</div>` : ''}
@@ -503,8 +538,9 @@ function showProgress() {
 }
 function showTab(t) {
   for (const b of $('tabs').children) b.dataset.tab === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')
-  for (const k of ['practice', 'progress', 'settings']) $('t-' + k).hidden = k !== t
-  if (t === 'progress') showProgress(); if (t === 'practice') showToday(); if (t === 'settings') fillVoices()
+  stopPreview()
+  for (const k of ['practice', 'meditate', 'progress', 'settings']) $('t-' + k).hidden = k !== t
+  if (t === 'progress') showProgress(); if (t === 'practice') showToday(); if (t === 'settings') fillVoices(); if (t === 'meditate') showMed()
   document.querySelector('main').scrollTop = 0
 }
 const refresh = () => { showToday(); if (!$('t-progress').hidden) showProgress() }
@@ -519,7 +555,7 @@ const PLACE = {
 let customs = getJSON('custom', []).filter(c => c && Array.isArray(c.items))
 let filter = 'All', cur = null, scale = 1, routine = null, draft = null
 const isMine = d => String(d.id).startsWith('c-')
-const findDef = id => TEMPLATES.find(t => t.id === id) || customs.find(t => t.id === id)
+const findDef = id => TEMPLATES.find(t => t.id === id) || MEDITATIONS.find(t => t.id === id) || customs.find(t => t.id === id)
 function focusOf(def) {
   if (def.focus) return def.focus
   const n = {}; for (const [id] of def.items) { const f = POSES[id]?.focus[0]; if (f) n[f] = (n[f] || 0) + 1 }
@@ -544,7 +580,8 @@ function openSheet(id) {
   setTimeout(() => $(id).querySelector('.x')?.focus(), 60)
 }
 function closeSheets(only) {
-  (only ? [only] : [...document.querySelectorAll('.sheet.open')]).forEach(el => el.classList.remove('open'))
+  stopPreview()
+  ;(only ? [only] : [...document.querySelectorAll('.sheet.open')]).forEach(el => el.classList.remove('open'))
   if (!document.querySelector('.sheet.open')) { setInert(document.body.classList.contains('on')); const o = opener; opener = null; if (o?.isConnected && !document.body.classList.contains('on')) o.focus() }
 }
 document.addEventListener('click', e => { if (e.target.classList?.contains('sheet') || e.target.closest?.('[data-close]')) closeSheets(e.target.closest('.sheet')) })
@@ -555,6 +592,8 @@ document.addEventListener('keydown', e => {
   if (e.key === ' ' && document.body.classList.contains('on') && !e.target.closest('button, input, select')) { e.preventDefault(); $('pause').click() }
 })
 function showDetail() {
+  $('go-cam').hidden = isMed(cur.id); $('go-voice').textContent = isMed(cur.id) ? 'Begin' : 'Voice only'; $('go-voice').classList.toggle('ghost', !isMed(cur.id))
+  if (isMed(cur.id)) return showMedDetail()
   routine = buildRoutine(cur, scale)
   $('d-body').innerHTML = `<div class="band">${figureSVG(cur.cover || cur.items[0]?.[0])}</div>
     <h2>${esc(cur.name)}</h2>
@@ -562,11 +601,72 @@ function showDetail() {
     ${cur.desc ? `<p>${esc(cur.desc)}</p>` : ''}
     <div class="seg" role="radiogroup" aria-label="Length">${SCALES.map(([v, l]) => `<label><input type="radio" name="len" value="${v}"${v === scale ? ' checked' : ''}>${l}</label>`).join('')}</div>
     <p class="small">${PLACE[routine.place]}</p>
+    <div class="snd" data-for="yoga"></div>
     <ol class="steps">${routine.steps.map((p, i) => `<li style="--i:${i}"><span class="thumb">${figureSVG(p.id, p.flip)}</span><span class="grow">${esc(p.name)}<i>${p.sk} · ${p.ready ? 'camera tracked' : 'timed'}</i></span><span class="amt">${p.target} ${p.kind === 'reps' ? 'times' : 'sec'}</span></li>`).join('')}</ol>
     <div class="row"><button class="ghost" id="d-edit">Customise</button><button class="ghost" id="d-share">Share</button>${isMine(cur) ? '<button class="ghost" id="d-del">Delete</button>' : ''}</div>
     <div id="d-link" hidden><label class="f" for="d-url">Link to this session</label><input type="text" id="d-url" readonly><p class="small" id="d-copied" role="status" style="margin:8px 0 0"></p></div>`
-  $('msg').textContent = ''; $('go-cam').disabled = $('go-voice').disabled = !routine.steps.length
+  showSound(); $('msg').textContent = ''; $('go-cam').disabled = $('go-voice').disabled = !routine.steps.length
 }
+// meditation
+const ICONS = {
+  breath: '<circle cx="18" cy="18" r="15"/><circle cx="18" cy="18" r="9.5"/><circle class="hot" cx="18" cy="18" r="4"/>',
+  body: '<circle class="hot" cx="6" cy="20" r="3"/><path d="M11 21h13l8 1M13 21l6 4M3 29h30"/><path class="hot" d="M12 14c2-2 4 2 6 0s4 2 6 0"/>',
+  heart: '<path class="hot" d="M18 30C8 23 4 18 4 12.500a7 7 0 0114-2.500 7 7 0 0114 2.500C32 18 28 23 18 30z"/>',
+  moon: '<path d="M29 22A13 13 0 1114 7a10 10 0 0015 15z"/><path class="hot" d="M26 6v6M23 9h6"/>',
+  wave: '<path d="M3 24c5 0 5-13 11-13s7 13 19 13"/><path class="hot" d="M3 30h30"/>',
+  box: '<path d="M7 7h22v22H7z"/><circle class="hot" cx="7" cy="7" r="3"/>',
+  nadi: '<path d="M18 4c-3 7-7 10-7 17M18 4c3 7 7 10 7 17"/><path class="hot" d="M11 21c0 6-6 5-6 11M25 21c0 6 6 5 6 11"/>',
+  hum: '<path d="M3 18h4M29 18h4"/><path class="hot" d="M9 12v12M13 7v22M18 11v14M23 7v22M27 12v12"/>',
+  bell: '<path d="M5 15h26c0 9-5 14-13 14S5 24 5 15z"/><path class="hot" d="M13 9c0-3 3-2 3-5M20 9c0-3 3-2 3-5"/>'
+}
+const mico = k => `<span class="mico" aria-hidden="true"><svg viewBox="0 0 36 36">${ICONS[k]}</svg></span>`
+const medMins = def => { const n = getJSON('medmins', {})[def.id]; return def.mins.includes(n) ? n : def.def }
+function showMed() {
+  $('med').innerHTML = ['Guided', 'Breathing', 'Timer'].map((k, i) => `<h2${i ? ' style="margin-top:26px"' : ''}>${k === 'Timer' ? 'On your own' : k}</h2><div class="mlist">${MEDITATIONS.filter(m => m.kind === k).map(m => `<button class="mrow" data-id="${m.id}">${mico(m.icon)}<span><b>${m.name}</b><span class="small">${m.mins[0]} to ${m.mins.at(-1)} min</span></span></button>`).join('')}</div>`).join('')
+  showSound()
+}
+$('med').addEventListener('click', e => { const b = e.target.closest('.mrow'); if (b) pick(b.dataset.id) })
+function showMedDetail() {
+  const n = medMins(cur); routine = buildMeditation(cur, n)
+  $('d-body').innerHTML = `<div class="band">${mico(cur.icon)}</div><h2>${cur.name}</h2><p>${cur.desc}</p>
+    <div class="seg" role="radiogroup" aria-label="Minutes">${cur.mins.map(v => `<label><input type="radio" name="med" value="${v}"${v === n ? ' checked' : ''}>${v}</label>`).join('')}</div>
+    <p class="small">Minutes</p><div class="snd" data-for="med"></div>`
+  showSound(); $('msg').textContent = ''; $('go-voice').disabled = false
+}
+// background sound: one choice for yoga and one for meditation. 'own' leaves the music to another app.
+const sound = k => { const v = store.get('snd-' + k) || (k === 'med' ? 'tanpura' : 'off'); return v === 'own' || TRACKS[v] ? v : 'off' }
+const volume = () => store.get('vol') || 'medium'
+const playing = () => sound(routine?.med ? 'med' : 'yoga') // what the current session uses
+let music = null, preview = 0, bellOut = null
+const bells = () => { if (!bellOut) { bellOut = ac.createGain(); bellOut.connect(ac.destination) } return bellOut }
+function showSound() {
+  for (const box of document.querySelectorAll('.snd')) {
+    const k = box.dataset.for, v = sound(k), id = 'snd-' + k + (box.closest('#sh-detail') ? '-d' : '')
+    box.innerHTML = `<label class="f" for="${id}">${k === 'med' ? 'Sound during meditation' : 'Sound during yoga'}</label>
+      <div class="line"><select id="${id}" data-snd><option value="off">None</option>${Object.entries(TRACKS).map(([t, n]) => `<option value="${t}">${n}</option>`).join('')}<option value="own">My own music app</option></select>${TRACKS[v] ? `<button class="ghost" data-listen>${preview ? 'Stop' : 'Listen'}</button>` : ''}</div>
+      ${TRACKS[v] ? `<div class="seg" role="radiogroup" aria-label="Music volume">${[['low', 'Soft'], ['medium', 'Medium'], ['high', 'Loud']].map(([a, b]) => `<label><input type="radio" name="vol-${id}" data-vol value="${a}"${a === volume() ? ' checked' : ''}>${b}</label>`).join('')}</div>` : ''}
+      ${v === 'own' ? `<p class="small soft" style="margin:10px 0 0">Start your music, then come back here and begin. Sthira plays no music of its own and only talks over yours. Keep your phone off silent mode.</p>
+        <div class="apps">${store.get('mylink') ? `<a class="ghost" href="${esc(store.get('mylink'))}" target="_blank" rel="noopener">My playlist</a>` : ''}${APPS.map(([n, u]) => `<a class="ghost" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>
+        <label class="f" for="${id}-l">Playlist link, if you have a favourite</label><div class="line"><input type="url" id="${id}-l" data-link value="${esc(store.get('mylink') || '')}" autocomplete="off"><button class="ghost" data-savelink>Save</button></div><p class="small" data-linkmsg role="status" style="margin:6px 0 0"></p>` : ''}`
+    box.querySelector('select').value = v
+  }
+}
+function stopPreview() { if (!preview) return; clearTimeout(preview); preview = 0; music?.stop(); showSound() }
+document.addEventListener('change', e => {
+  const t = e.target, box = t.closest?.('.snd'); if (!box) return
+  if (t.matches('[data-snd]')) { const on = preview; store.set('snd-' + box.dataset.for, t.value); stopPreview(); showSound(); if (on && TRACKS[t.value]) listen(t.value) }
+  if (t.matches('[data-vol]')) { store.set('vol', t.value); if (preview) music.start(music.name, t.value); showSound() }
+})
+function listen(name) { unlock(); if (!ac) return; music ||= new Music(ac); music.duck(false); music.hold(false); music.start(name, volume()); preview = setTimeout(stopPreview, 20000); showSound() }
+document.addEventListener('click', e => {
+  const box = e.target.closest?.('.snd'); if (!box) return
+  if (e.target.matches('[data-listen]')) preview ? stopPreview() : listen(sound(box.dataset.for))
+  if (e.target.matches('[data-savelink]')) {
+    const raw = box.querySelector('[data-link]').value, url = cleanLink(raw)
+    if (url || !raw.trim()) { store.set('mylink', url || ''); showSound() }
+    else box.querySelector('[data-linkmsg]').textContent = 'Paste a share link from Spotify, Apple Music, YouTube Music, JioSaavn, Gaana or Amazon Music.'
+  }
+})
 function pick(id) {
   if (id === 'new') return openBuilder(null)
   cur = findDef(id); if (!cur) return
@@ -575,7 +675,8 @@ function pick(id) {
 }
 for (const id of ['lib', 'mine']) $(id).addEventListener('click', e => { const c = e.target.closest('.tcard'); if (c) pick(c.dataset.id) })
 $('chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) { filter = c.dataset.f; showLib() } })
-$('d-body').addEventListener('change', e => { if (e.target.name === 'len') { scale = +e.target.value; const y = $('d-body').scrollTop; showDetail(); $('d-body').scrollTop = y } })
+$('d-body').addEventListener('change', e => { if (e.target.name === 'med') { store.set('medmins', JSON.stringify({ ...getJSON('medmins', {}), [cur.id]: +e.target.value })); showMedDetail() }
+  if (e.target.name === 'len') { scale = +e.target.value; const y = $('d-body').scrollTop; showDetail(); $('d-body').scrollTop = y } })
 $('d-body').addEventListener('click', e => {
   if (e.target.id === 'd-edit') openBuilder(cur)
   if (e.target.id === 'd-share') shareLink('s', { n: cur.name, i: cur.items, ...(cur.flow ? { f: 1 } : {}) }, 'd-link', 'd-url', 'd-copied')
@@ -775,8 +876,9 @@ function fillVoices() {
 window.claude?.use?.('tts').then(t => { tts = t; fillVoices() }).catch(() => {})
 try { speechSynthesis.addEventListener('voiceschanged', fillVoices) } catch {}
 function unlock() { // must run inside the tap, or iPhone stays silent
-  try { if (navigator.audioSession) navigator.audioSession.type = 'playback' } catch {} // heard on iPhone even with the silent switch on
+  try { if (navigator.audioSession) navigator.audioSession.type = playing() === 'own' ? 'ambient' : 'playback' } catch {} // playback is heard on iPhone even with the silent switch on; ambient mixes with another app's music
   try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume() } catch {}
+  if (playing() === 'own' && recorded()) return // a device voice could pause the other app
   try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u) } catch {}
 }
 function tone(f, at = 0, d = 0.1) {
@@ -955,11 +1057,11 @@ function drawRef() {
 $('ref').onclick = () => $('ref').classList.toggle('big')
 $('in-go').onclick = () => { if (sess) { hush(); sess.skipIntro(clock()) } }
 function paint() {
-  const v = sess.view, cam = !sess.blindAll, kind = sess.done ? 'done' : v.kind
+  const v = sess.viewAt ? sess.viewAt(clock()) : sess.view, cam = !sess.blindAll, kind = sess.done ? 'done' : v.kind
   if (P.kind !== kind) { P.kind = kind; stage.dataset.kind = kind }
   if (P.i !== v.i || P.kindCard !== kind) { // new step: title card and progress segments
     P.i = v.i; P.kindCard = kind
-    if (!sess.done && (kind === 'frame' || (!v.introUntil && !v.flow))) {
+    if (!sess.done && !v.med && (kind === 'frame' || (!v.introUntil && !v.flow))) {
       $('card-n').textContent = kind === 'frame' ? 'Camera check' : `Step ${v.i + 1} of ${v.n}`
       $('card-t').textContent = kind === 'frame' ? 'Fit your whole body in the frame' : v.name
       $('card-s').textContent = kind === 'frame' ? '' : v.sk
@@ -979,26 +1081,30 @@ function paint() {
     if (P['s' + j] !== w) { P['s' + j] = w; segs[j].firstChild.style.width = w + '%' }
   }
   put($('name'), 'name', sess.done ? '' : v.name)
-  put($('sk'), 'sk', sess.done ? '' : kind === 'frame' ? 'Finding the best view' : `${v.sk} · ${v.i + 1} of ${v.n}`)
+  put($('sk'), 'sk', sess.done ? '' : v.med ? '' : kind === 'frame' ? 'Finding the best view' : `${v.sk} · ${v.i + 1} of ${v.n}`)
   const reps = v.kind === 'reps'
-  if (put($('num'), 'num', kind === 'frame' || sess.done ? '' : String(reps ? v.count : Math.max(0, Math.ceil(v.target - v.held)))) && reps && v.count) { again($('num'), 'pop'); tone(880) }
-  put($('sub'), 'sub', kind === 'frame' || sess.done ? '' : reps ? 'of ' + v.target : 'sec')
+  if (put($('num'), 'num', kind === 'frame' || sess.done ? '' : v.med ? v.big : String(reps ? v.count : Math.max(0, Math.ceil(v.target - v.held)))) && reps && v.count) { again($('num'), 'pop'); tone(880) }
+  put($('sub'), 'sub', kind === 'frame' || sess.done ? '' : v.med ? v.small : reps ? 'of ' + v.target : 'sec')
   const off = Math.round(C * (1 - Math.min(1, v.frac || 0)))
   if (P.off !== off) { P.off = off; $('arc').style.strokeDashoffset = off }
-  if (P.state !== v.state) {
+  if (v.med) {
+    if (P.bells !== sess.bells) { P.bells = sess.bells; if (ac && sess.bells) for (let i = 0; i < sess.bellCount; i++) bowl(ac, bells(), ac.currentTime + 0.05 + i * 2.6, 261.9, 0.22) }
+    if (P.turn !== v.turn || P.ph !== !!v.phase) { P.turn = v.turn; P.ph = !!v.phase; $('ring').style.setProperty('--ph', (v.phase?.secs || 2) + 's'); $('ring').style.setProperty('--sz', v.phase ? 0.62 + 0.38 * v.phase.size : 1) }
+  } else if (P.state !== v.state) {
     if (v.state === 'rest') { tone(660); tone(990, 0.13, 0.25) }
     if (v.state === 'done') { tone(660); tone(880, 0.14); tone(1320, 0.28, 0.4) }
     P.state = v.state
   }
+  music?.duck(now < sess.quiet && !paused)
   setHum(paused || sess.done ? null : v.level, now < sess.quiet)
   const ok = !!v.ok && !paused
   if (P.ok !== ok) { P.ok = ok; stage.classList.toggle('ok', ok) }
   const breath = !!(sess.e?.breath && v.state === 'active' && !paused)
   if (P.breath !== breath) { P.breath = breath; stage.classList.toggle('breath', breath) }
-  put($('chip'), 'chip', paused ? 'Paused' : sess.done ? 'Done' : !cam ? 'Voice only' : !pose ? 'Loading' : v.blind && kind !== 'frame' ? 'Timing this one' : v.level != null && sess.steady.still ? 'Steady' : v.ok ? 'Tracking you' : feat?.seen ? 'Watching' : 'Looking for you')
+  put($('chip'), 'chip', paused ? 'Paused' : sess.done ? 'Done' : v.med ? v.left : !cam ? 'Voice only' : !pose ? 'Loading' : v.blind && kind !== 'frame' ? 'Timing this one' : v.level != null && sess.steady.still ? 'Steady' : v.ok ? 'Tracking you' : feat?.seen ? 'Watching' : 'Looking for you')
   const how = tr(sess.e?.how || ''), cue = sess.cue || note
   if (!cam) put($('blind'), 'blind', sess.done ? '' : how)
-  if (put($('cue'), 'cue', sess.done ? '' : !cam && how && cue.includes(how) ? '' : cue)) { $('cue').classList.toggle('long', P.cue.length > 110); again($('cue'), 'in') }
+  if (put($('cue'), 'cue', sess.done || v.phase ? '' : !cam && how && cue.includes(how) ? '' : cue)) { $('cue').classList.toggle('long', P.cue.length > 110); again($('cue'), 'in') }
 }
 function frame() {
   raf = requestAnimationFrame(frame)
@@ -1023,7 +1129,7 @@ function finish() {
   $('st-n').textContent = store.get('n'); $('st-streak').textContent = streak()
   for (const b of $('felt').children) b.setAttribute('aria-pressed', 'false')
   const best = sess.stillest, secs = Math.floor(best?.secs || 0)
-  $('st-still').hidden = !secs
+  $('felt-l').hidden = $('felt').hidden = !!routine.med; $('st-still').hidden = !secs
   if (secs) $('st-still').textContent = `Longest still stretch: ${secs} second${secs === 1 ? '' : 's'}, in ${best.name.toLowerCase()}.`
   paint()
 }
@@ -1044,12 +1150,15 @@ async function begin(cam) {
       return
     }
   }
+  stopPreview(); musicOn = true; const track = playing()
+  if (TRACKS[track] && ac) { music ||= new Music(ac); music.duck(true); music.hold(false); music.start(track, volume()) }
+  $('music').hidden = !TRACKS[track]; $('music').setAttribute('aria-pressed', 'true'); stage.classList.toggle('med', !!routine.med); $('ring').style.setProperty('--sz', 1)
   P = {}; done = false; paused = false; note = ''; offset = startedAt = performance.now(); feat = marks = null
   stage.classList.remove('paused', 'ok', 'breath'); setPause()
   $('segs').innerHTML = routine.steps.map(() => '<i><b></b></i>').join('')
   $('flip').hidden = !cam; cv.hidden = !cam; $('blind').hidden = cam; $('load').textContent = ''
   stage.classList.toggle('novid', !cam); $('ref').classList.remove('big'); refKey = ''
-  sess = new Session(routine, { say, blind: !cam, explain, steadySound: hum && voiceOn, tr, length: lineLength }); closeSheets()
+  sess = routine.med ? new Meditation(routine, { say, tr, length: lineLength }) : new Session(routine, { say, blind: !cam, explain, steadySound: hum && voiceOn, tr, length: lineLength }); closeSheets()
   cancelAnimationFrame(refRaf); refRaf = requestAnimationFrame(drawRef)
   document.body.classList.add('on'); setInert(true)
   try { lock = await navigator.wakeLock?.request('screen') } catch {}
@@ -1076,7 +1185,8 @@ async function begin(cam) {
 function stop() {
   // ended early: keep it if there is something worth keeping
   if (sess && !done && performance.now() - startedAt > 60000) { sess.record(); if (sess.results.length) save(true) }
-  cancelAnimationFrame(raf); cancelAnimationFrame(refRaf); clearInterval(timer); hush(); setHum(null)
+  cancelAnimationFrame(raf); cancelAnimationFrame(refRaf); clearInterval(timer); hush(); setHum(null); music?.stop(2)
+  if (bellOut) { const b = bellOut; bellOut = null; b.gain.setTargetAtTime(0, ac.currentTime, 0.5); setTimeout(() => b.disconnect(), 3000) }
   stream?.getTracks().forEach(t => t.stop()); stream = null; vid.srcObject = null
   try { lock?.release() } catch {} lock = null
   if (pose && !pose.detectForVideo.length) pose = null
@@ -1093,16 +1203,18 @@ $('end').onclick = $('fin-b').onclick = stop
 $('skip').onclick = () => { if (sess && !sess.done && sess.state) { hush(); sess.skip(clock()) } }
 $('pause').onclick = () => {
   if (!sess || sess.done) return
-  paused = !paused
-  if (paused) { pausedAt = performance.now(); hush() } else { offset += performance.now() - pausedAt; say(sess.cue || 'Carry on.') }
+  paused = !paused; music?.hold(paused || !musicOn)
+  if (paused) { pausedAt = performance.now(); hush() } else { offset += performance.now() - pausedAt; if (!routine.med) say(sess.cue || 'Carry on.') }
   setPause()
 }
 function showVoice() {
-  $('voice-t').textContent = voiceOn ? 'Sound' : 'Muted'; $('voice').setAttribute('aria-pressed', voiceOn)
+  $('voice-t').textContent = voiceOn ? 'Voice' : 'Muted'; $('voice').setAttribute('aria-pressed', voiceOn)
   $('voice-i').setAttribute('d', voiceOn ? 'M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12' : 'M16 9l5 6M21 9l-5 6')
 }
 $('voice').onclick = () => { voiceOn = !voiceOn; store.set('voice', voiceOn ? '1' : '0'); if (!voiceOn) hush(); else unlock(); showVoice() }
 showVoice()
+let musicOn = true
+$('music').onclick = () => { musicOn = !musicOn; music?.hold(paused || !musicOn); $('music').setAttribute('aria-pressed', String(musicOn)) }
 $('flip').onclick = async () => { facing = facing === 'user' ? 'environment' : 'user'; try { await openCamera() } catch { facing = facing === 'user' ? 'environment' : 'user'; try { await openCamera() } catch {} } }
 document.addEventListener('visibilitychange', async () => { if (document.hidden) setHum(null); if (!document.hidden && sess) { try { lock = await navigator.wakeLock?.request('screen') } catch {} } })
 
