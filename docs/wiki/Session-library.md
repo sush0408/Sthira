@@ -31,6 +31,12 @@ Tap **Build your own** on the home screen, or **Customise** on any session. Add 
 
 A shared session is stored in the link itself, so there is no account and nothing is uploaded.
 
+## Plans
+
+A plan gives you one short session a day. Start one from the Practice tab and the next day's session takes the top card. Miss a day and it simply waits. A session you end early or mostly skip does not count as a day.
+
+Settings > **Daily reminder** adds a repeating entry to your calendar.
+
 ## Progress
 
 The **Progress** tab shows minutes per week, days against your weekly goal, your streak and recent sessions. For camera-tracked poses it also compares your first sessions with your latest: depth in degrees, longest still hold, time in the pose and corrections. A trend needs 6 sessions with the same pose. It stays on your device unless you back it up.

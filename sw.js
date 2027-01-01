@@ -1,7 +1,7 @@
 // Offline support. Page and code: network first, so updates arrive. Big tracker files: cache first.
 const CACHE = 'sthira-v6'
 const FILES = 'sthira-files-1' // tracker and voice files: large, and kept when the app updates
-const CORE = ['./', 'index.html', 'coach.js', 'progress.js', 'meditate.js', 'music.js', 'drive.js', 'config.js', 'privacy.html', 'hi.js', 'voice.js', 'voice/en.json', 'voice/hi.json', 'steady.js', 'figures.js', 'manifest.webmanifest', 'icons/icon-192.png']
+const CORE = ['./', 'index.html', 'coach.js', 'progress.js', 'plans.js', 'meditate.js', 'music.js', 'drive.js', 'config.js', 'privacy.html', 'hi.js', 'voice.js', 'voice/en.json', 'voice/hi.json', 'steady.js', 'figures.js', 'manifest.webmanifest', 'icons/icon-192.png']
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())) })
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== FILES).map(k => caches.delete(k)))).then(() => self.clients.claim()))
