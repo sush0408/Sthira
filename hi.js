@@ -292,7 +292,8 @@ const D = {
   'To stop it, delete the entry there.': 'बंद करने के लिए वहाँ से एंट्री हटा दें।',
   'Time': 'समय',
   'Google Calendar': 'Google कैलेंडर',
-  'Other calendar': 'दूसरा कैलेंडर'
+  'Other calendar': 'दूसरा कैलेंडर',
+  'Nothing here yet.': 'अभी कुछ नहीं है।', 'Add a pose or a meditation below.': 'नीचे से आसन या ध्यान जोड़ें।', 'Add a meditation': 'ध्यान जोड़ें', 'Meditation': 'ध्यान', 'Mix poses and meditation': 'आसन और ध्यान साथ मिलाएँ'
 }
 const lower = Object.fromEntries(Object.entries(D).map(([k, v]) => [k.toLowerCase(), v]))
 

@@ -17,7 +17,7 @@ export function spoken() {
   for (const p of Object.values(POSES)) for (const n of p.sided ? [p.name, p.name + ', other side'] : [p.name]) lines.push(`First, ${n}.`, `Next, ${n}.`, `${n}.`)
   for (let i = 1; i <= 30; i++) lines.push(i + '.')
   for (let i = 5; i <= 270; i += 5) lines.push(i + ' seconds left.')
-  for (const m of MEDITATIONS) lines.push(...m.intro, ...(m.lines || []).flat(), ...(m.pattern || []).map(p => p[0]), ...m.close)
+  for (const m of MEDITATIONS) lines.push(...m.intro, ...(m.lines || []).flat(), ...(m.pattern || []).map(p => p[0]), ...m.close, `${m.name}.`, `Next, ${m.name}.`)
   const en = new Set(), h = new Set()
   for (const l of lines) for (const s of split(l)) { en.add(s); for (const x of split(hi(s))) h.add(x) }
   return { en: [...en], hi: [...h] }

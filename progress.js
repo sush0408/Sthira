@@ -21,7 +21,7 @@ function cleanEntry(e) {
   if (/^[a-z]{1,12}:\d{1,2}$/.test(e.pl)) o.pl = e.pl // a day of a plan, see plans.js
   if (Array.isArray(e.s)) o.s = e.s.filter(s => s && known(s.p)).slice(0, 80).map(s => {
     const r = { p: s.p, g: num(s.g, 1, 3600) || 1, d: num(s.d, 0, 3600) || 0 }
-    for (const [k, hi] of [['b', 1], ['r', 1], ['x', 1], ['c', 99], ['f', 100], ['v', 180], ['s', 600]]) { const v = num(s[k], 0, hi); if (v !== undefined) r[k] = v }
+    for (const [k, hi] of [['b', 1], ['r', 1], ['x', 1], ['c', 99], ['f', 100], ['v', 180], ['s', 600], ['m', 1]]) { const v = num(s[k], 0, hi); if (v !== undefined) r[k] = v }
     return r
   })
   return o
@@ -61,7 +61,7 @@ export function summary(log, now = Date.now()) {
   const w0 = weekStart(now), weeks = []
   for (let i = 7; i >= 0; i--) { const d = new Date(w0), from = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 7 * i).getTime(), to = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 7 * i + 7).getTime(); weeks.push({ from, min: log.filter(e => e.t >= from && e.t < to).reduce((a, e) => a + e.m, 0) }) }
   const week = Array.from({ length: 7 }, (_, i) => { const d = new Date(w0), from = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i).getTime(); return { from, min: log.filter(e => dayStart(e.t) === from).reduce((a, e) => a + e.m, 0), today: from === dayStart(now) } })
-  return { weeks, week, still: log.filter(e => e.t >= w0 && isMed(e.id)).reduce((a, e) => a + e.m, 0), min: weeks[7].min, last: weeks[6].min, days: week.filter(d => d.min).length, total: log.reduce((a, e) => a + e.m, 0) }
+  return { weeks, week, still: Math.round(log.filter(e => e.t >= w0).reduce((a, e) => a + (isMed(e.id) ? e.m : (e.s || []).reduce((b, s) => b + (s.m ? s.d / 60 : 0), 0)), 0)), min: weeks[7].min, last: weeks[6].min, days: week.filter(d => d.min).length, total: log.reduce((a, e) => a + e.m, 0) }
 }
 // Seconds or reps spent per focus area over the last 28 days, as a share of the total.
 export function balance(log, now = Date.now()) {

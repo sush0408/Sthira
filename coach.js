@@ -2,6 +2,7 @@
 // Landmarks are MediaPipe Pose: 0 nose, 11/12 shoulders, 13/14 elbows, 15/16 wrists, 23/24 hips, 25/26 knees, 27/28 ankles (left is odd).
 
 import { Steadiness } from './steady.js'
+import { MEDITATIONS, Meditation, mmss } from './meditate.js'
 
 const sub = (a, b) => [a.x - b.x, a.y - b.y, (a.z || 0) - (b.z || 0)]
 const len = v => Math.hypot(v[0], v[1], v[2])
@@ -325,9 +326,14 @@ export const TEMPLATES = [
 
 const INTRO_SECS = 14
 // Turns a template or a saved custom session into a runnable routine. scale stretches or shortens every target.
+// A meditation is an item too: [meditation id, minutes]. It becomes one step that is not camera tracked.
+export const medOf = id => MEDITATIONS.find(m => m.id === id)
+export const nearest = (list, n) => list.reduce((a, b) => Math.abs(b - n) < Math.abs(a - n) ? b : a)
 export function buildRoutine(def, scale = 1) {
   const steps = [], seen = {}
   for (const [id, t, side, cue] of def.items) {
+    const med = medOf(id)
+    if (med) { const mins = nearest(med.mins, (t ?? med.def) * scale); steps.push({ id: med.lying ? 'rest' : 'seatedbreath', med, mins, target: mins * 60, name: med.name, kind: 'hold', breath: !med.pattern, how: '' }); continue }
     const p = POSES[id]; if (!p) continue
     const raw = (t ?? p.def) * scale
     const target = p.kind === 'reps' || def.flow ? Math.max(3, Math.round(raw)) : Math.max(10, Math.round(raw / 5) * 5)
@@ -341,11 +347,11 @@ export function buildRoutine(def, scale = 1) {
     }
   }
   let secs = 0
-  for (const s of steps) { secs += (s.kind === 'reps' ? s.target * (s.pace || 6000) / 1000 : s.target) + (s.flow ? 4 : seen[s.id] ? 5 : INTRO_SECS); seen[s.id] = 1 }
-  const lying = steps[0]?.pos === 'floor'
+  for (const s of steps) if (s.med) secs += s.target + 15; else { secs += (s.kind === 'reps' ? s.target * (s.pace || 6000) / 1000 : s.target) + (s.flow ? 4 : seen[s.id] ? 5 : INTRO_SECS); seen[s.id] = 1 }
+  const poses = steps.filter(s => !s.med), lying = poses[0]?.pos === 'floor'
   return {
     id: def.id, name: def.name, flow: !!def.flow, steps, mins: Math.max(1, Math.round(secs / 60)),
-    place: steps.every(s => s.pos === 'floor') ? 'floor' : steps.every(s => s.pos === 'stand') ? 'stand' : 'mixed',
+    place: !poses.length ? 'none' : poses.every(s => s.pos === 'floor') ? 'floor' : poses.every(s => s.pos === 'stand') ? 'stand' : 'mixed',
     frame: lying ? 'lying' : 'standing',
     setup: lying ? 'Lay your mat with its long side facing the phone. Put the phone low, two to three metres away, turned sideways. Then get onto the mat.'
       : 'Lay your mat with its long side facing the phone. Prop the phone upright at waist height, two to three metres away. Then stand in the middle of the mat, facing it.'
@@ -364,13 +370,19 @@ export class Session {
     this.steps = routine.steps; this.frame = routine.frame; this.setup = routine.setup; this.say = say; this.blindAll = blind; this.explain = explain; this.steadySound = steadySound
     this.steady = new Steadiness(); this.stillest = null // { secs, name } of the longest still stretch
     this.mem = {}; this.sm = {}; this.told = {}; this.quiet = 0; this.done = false; this.i = -1; this.ok = false
+    this.sub = null; this.bells = 0; this.bellCount = 0 // the meditation being run as a step, and its bells
     this.results = [] // one record per step, for progress tracking
   }
   speak(text, now) { text = this.tr(text); this.cue = text; this.say(text); this.quiet = now + 600 + (this.length(text) ?? text.split(/\s+/).length * 400) }
   start(now) {
+    this.last = now; this.goto(0, now)
+  }
+  // Once, before the first pose: a word of care and, with the camera on, a check that it can see you. i is the pose to start with.
+  setUp(i, now) {
     const lead = 'Move gently, and stop if anything hurts or you feel dizzy. '
-    if (this.blindAll || !this.frame) return this.goto(0, now, lead)
-    this.state = 'frame'; this.last = now; this.cueAt = 0; this.seenSince = 0
+    this.ready = true
+    if (this.blindAll || !this.frame) return this.goto(i, now, lead)
+    this.state = 'frame'; this.e = null; this.startAt = i; this.i = i || -1; this.last = now; this.cueAt = 0; this.seenSince = 0
     this.speak(lead + "First, let's set up the camera. " + this.setup, now); this.frameBy = this.quiet + 40000
   }
   // Camera check before the first step: can it see the whole body, the right way round?
@@ -385,19 +397,26 @@ export class Session {
     this.ok = !msg
     if (!msg) {
       this.seenSince ||= now
-      if (now - this.seenSince > 1500) this.goto(0, now, 'Good. I can see all of you. Keep the mat and phone right there. ')
+      if (now - this.seenSince > 1500) this.goto(this.startAt, now, 'Good. I can see all of you. Keep the mat and phone right there. ')
     } else {
       this.seenSince = 0
-      if (now > this.frameBy) this.goto(0, now, "Let's begin anyway. ")
+      if (now > this.frameBy) this.goto(this.startAt, now, "Let's begin anyway. ")
       else if (now - this.cueAt > 8000) { this.cueAt = now; this.speak(msg, now) }
     }
   }
   goto(i, now, lead = '') {
+    this.sub = null
     if (i >= this.steps.length) {
       this.done = true; this.state = 'done'
+      if (this.e?.med) { this.cue = ''; return } // its bells already ended the session; do not disturb the quiet
       this.speak('That is your session. Well done. Take a moment before you get up.', now); return
     }
-    const e = this.e = this.steps[i], prev = this.steps[i - 1]
+    if (!this.steps[i].med && !this.ready) return this.setUp(i, now)
+    const e = this.e = this.steps[i], prev = this.steps.slice(0, i).findLast(s => !s.med)
+    if (e.med) {
+      Object.assign(this, { i, state: 'setup', level: null, blind: true, ok: false, held: 0, count: 0, introUntil: 0, last: now })
+      this.speak((i ? 'Next, ' : '') + e.name + '.', now); this.setupBy = this.quiet + 1000; return
+    }
     Object.assign(this, {
       i, state: 'setup', level: null, blind: this.blindAll || !e.ready, count: 0, held: 0, osc: new Osc(e.minRange || 1),
       peak: -Infinity, upAt: 0, cueAt: 0, seenSince: 0, lostSince: 0, badSince: 0, lastOk: 0, moveAt: 0,
@@ -419,10 +438,14 @@ export class Session {
     this.introUntil = full ? this.quiet : 0 // while the pose is being explained
     this.setupBy = this.quiet + 20000
   }
-  skip(now) { if (!this.done) { this.record(); this.goto(this.i + 1, now) } }
+  skip(now) { if (!this.done) { this.record(); this.goto(this.state === 'frame' ? this.startAt : this.i + 1, now) } }
   // Keeps what happened in the current step. p pose, b other side, r reps, g goal, d done, x tracked by camera,
   // f % of the time in the pose, v middle measurement in degrees, s longest still stretch in seconds, c corrections.
   record() {
+    if (this.e?.med) { // m marks meditation
+      const d = this.sub ? Math.min(3600, Math.round(this.sub.el / 1000)) : 0
+      if (d && !this.done) this.results.push({ p: this.e.id, g: this.e.target, d, m: 1 }); this.sub = null; return
+    }
     const e = this.e, d = e && Math.round(e.kind === 'reps' ? this.count : Math.min(this.held, e.target))
     if (!d || this.state === 'rest' || this.done) return
     const o = { p: e.id, g: e.target, d }, v = this.vals.filter(isFinite).sort((a, b) => a - b)
@@ -468,6 +491,16 @@ export class Session {
     if (this.done || !this.state) return
     this.level = null // set again below while a steady pose is being held
     const dt = Math.max(0, Math.min(now - this.last, 500)); this.last = now
+    if (this.e?.med) {
+      if (!this.sub) {
+        if (now < this.setupBy) return
+        this.sub = new Meditation({ med: this.e.med, mins: this.e.mins, steps: [this.e] }, { say: this.say, tr: this.tr, length: this.length }); this.sub.start(now); this.state = 'active'
+      }
+      const s = this.sub, b = s.bells0 || 0; s.tick(now); this.cue = s.cue; this.quiet = s.quiet; this.held = s.el / 1000
+      if (s.bells !== b) { s.bells0 = s.bells; this.bells++; this.bellCount = s.bellCount }
+      if (s.done) { this.record(); this.goto(this.i + 1, now) }
+      return
+    }
     const f = this.smooth(raw), e = this.e, seen = !!(f && f.seen)
     if (this.state === 'frame') return this.checkFrame(now, f)
     if (this.state === 'rest') { if (now >= this.nextAt) this.goto(this.i + 1, now); return }
@@ -545,6 +578,12 @@ export class Session {
     if (e.breath) {
       if (Math.floor(this.held / 30) > Math.floor(before / 30)) this.speak(Math.round(e.target - this.held) + ' seconds left. Breathe in slowly, and out.', now)
     } else if (e.target >= 20 && before < half && this.held >= half && now > this.quiet) this.speak('Halfway.', now)
+  }
+  // now is only needed while a meditation runs, to count the seconds of a breath
+  viewAt(now) {
+    if (!this.e?.med || this.done) return this.view
+    const at = { i: this.i, n: this.steps.length }, left = mmss(this.e.target * 1000)
+    return this.sub ? { ...this.sub.viewAt(now), ...at } : { ...this.view, med: true, sk: '', left, big: left, small: '', phase: null, turn: -1, ...at }
   }
   get view() {
     const e = this.e || { name: 'Camera check', kind: 'frame' }

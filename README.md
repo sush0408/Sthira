@@ -42,7 +42,7 @@ Sthira (Sanskrit for "steady") watches your pose through the camera, counts reps
 - No server and no account. Pose tracking runs on your device, and video never leaves it.
 - Works in Chrome and Safari on phone, iPad and laptop.
 - A session library of 13 templates, filtered by focus: full body, back and belly, core and strength, hips and legs, balance, shoulders and neck, calm. Each can run short, normal or long.
-- A builder for your own sessions: pick from 28 poses, set reps or seconds, reorder, save.
+- A builder for your own sessions: mix any of the 28 poses with any meditation, set reps, seconds or minutes, reorder, save.
 - Meditation: breath awareness, body scan, loving kindness, yoga nidra, four breathing practices and a silent timer, 2 to 45 minutes, guided in English and Hindi.
 - Background sound for yoga and meditation: tanpura, flute, singing bowls, pads, rain and ocean, made on the device, so there is nothing to license and it works offline. Or play your own Spotify, Apple Music or YouTube Music app and let Sthira talk over it.
 - Progress: minutes per week, days against your goal, and for camera-tracked poses how depth, stillness, time in the pose and corrections change over time. A change is only reported after 6 sessions and when it is bigger than camera error.

@@ -31,6 +31,10 @@ Tap **Build your own** on the home screen, or **Customise** on any session. Add 
 
 A shared session is stored in the link itself, so there is no account and nothing is uploaded.
 
+## Poses and meditation together
+
+In the builder, **Add a pose** and **Add a meditation** can be used in any order, for example a calming breath first, poses in the middle and a body scan to end. Meditation steps are not camera tracked; if one comes first, the camera check waits for the first pose.
+
 ## Plans
 
 A plan gives you one short session a day. Start one from the Practice tab and the next day's session takes the top card. Miss a day and it simply waits. A session you end early or mostly skip does not count as a day.
