@@ -3,6 +3,7 @@
 
 const WINDOW = 2000, WARMUP = 1200 // ms of movement looked at, and the least needed before judging
 const STILL = 0.008, WOBBLY = 0.035 // metres of sway (RMS). First guesses, not yet tuned with real people.
+const SETTLE = 3000 // ms in the pose before sway counts for left against right, so getting into it does not
 const ENTER = 0.6, LEAVE = 0.4 // two limits, so one small sway does not end a still stretch
 
 // Feed it `body` from features(): shoulders and hips as [x, y, visibility], and `scale` in metres per image unit.
@@ -10,13 +11,13 @@ const ENTER = 0.6, LEAVE = 0.4 // two limits, so one small sway does not end a s
 export class Steadiness {
   constructor() { this.best = 0; this.reset() }
   // Forget the current stretch, for example when the pose is lost. best is kept.
-  reset() { this.buf = []; this.lp = null; this.last = null; this.scale = 0; this.level = null; this.still = false; this.run = 0 }
+  reset() { this.buf = []; this.lp = null; this.last = null; this.scale = 0; this.level = null; this.sway = null; this.since = null; this.still = false; this.run = 0 }
   push(now, body) {
     if (!body) { this.reset(); return null }
     if (this.last != null && now - this.last > 700) this.reset()
     const dt = this.last == null ? 0 : now - this.last
     if (this.last != null && dt <= 0) return this.level
-    this.last = now
+    this.last = now; this.since ??= now
     // Smooth out tracker jitter, which is much faster than a body sways.
     const k = 1 - Math.exp(-dt / 200)
     this.lp = this.lp ? this.lp.map((p, i) => p.map((v, j) => v + k * (body.pts[i][j] - v))) : body.pts.map(p => [...p])
@@ -31,13 +32,34 @@ export class Steadiness {
       const n = this.buf.length, w = (vis / n) ** 2 // a hidden joint is mostly guesswork, so it counts for less
       sum += w * Math.max(0, xx / n - (x / n) ** 2 + yy / n - (y / n) ** 2); weight += w
     }
-    if (!weight) return this.level = null
-    const sway = Math.sqrt(sum / weight) * this.scale
+    if (!weight) return this.level = this.sway = null
+    const sway = this.sway = Math.sqrt(sum / weight) * this.scale
     this.level = Math.max(0, Math.min(1, (WOBBLY - sway) / (WOBBLY - STILL)))
     this.still = this.level > (this.still ? LEAVE : ENTER)
     this.run = this.still ? this.run + dt / 1000 : 0
     this.best = Math.max(this.best, this.run)
     return this.level
+  }
+  // Metres of sway once the body has had time to settle into the pose, else null.
+  get settled() { return this.sway != null && this.last - this.since >= SETTLE ? this.sway : null }
+}
+
+const ENOUGH = 5 // seconds needed on each side before comparing them
+const CLEAR = 1.25, CLEAR_M = 0.003 // the sides differ only if one sways 25% and 3 mm more. First guesses too.
+
+// Left against right: the average sway on each side of a pose.
+export class Sides {
+  constructor() { this.poses = {} }
+  add(id, side, sway, secs) {
+    const s = (this.poses[id] ||= {})[side] ||= { sum: 0, secs: 0 }
+    s.sum += sway * secs; s.secs += secs
+  }
+  // { left, right } in metres and steadier: 'left', 'right' or null when they are about the same. null without enough of both sides.
+  compare(id) {
+    const { left: l, right: r } = this.poses[id] || {}
+    if (!(l?.secs >= ENOUGH && r?.secs >= ENOUGH)) return null
+    const left = l.sum / l.secs, right = r.sum / r.secs, lo = Math.min(left, right), hi = Math.max(left, right)
+    return { left, right, steadier: hi > lo * CLEAR && hi - lo > CLEAR_M ? (left < right ? 'left' : 'right') : null }
   }
 }
 

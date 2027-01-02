@@ -42,3 +42,9 @@ test('meditation inside a session counts as meditation minutes', () => {
   const now = Date.now(), log = cleanData({ app: 'sthira', log: [{ t: now - 1000, id: 'c-1', n: 'x', m: 12, p: ['reach', 'rest'], s: [{ p: 'reach', g: 20, d: 20 }, { p: 'rest', g: 600, d: 600, m: 1 }] }] }).log
   assert.equal(summary(log, now).still, 10)
 })
+test('left against right still works when a meditation ends the session, but is not spoken over the quiet', () => {
+  const said = [], s = new Session(buildRoutine(def([['tree', 10], ['med-calm', 2]])), { say: t => said.push(t), blind: true, explain: 'never' }); s.start(0)
+  for (const [side, sway] of [['left', 0.01], ['right', 0.03]]) s.sides.add('tree', side, sway, 10)
+  for (let now = 200; !s.done; now += 200) s.tick(now, null)
+  assert.equal(s.balance[0].steadier, 'left'); assert.ok(!said.some(t => t.includes('steadier')))
+})

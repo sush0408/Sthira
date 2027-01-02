@@ -56,6 +56,7 @@ Sthira (Sanskrit for "steady") watches your pose through the camera, counts reps
 - A small moving reference figure on the camera screen shows each pose. Tap it to enlarge.
 - A camera check at the start tells you aloud how to move the phone or mat until it sees you head to feet.
 - Steady Sound: in tree, warrior two, chair and plank, a soft hum drifts out of tune when you wobble and settles as you become still, so you can hear your balance without looking. Turn it off in settings.
+- Left and right: after tree, warrior two or a lying twist with the camera on, the finish screen compares how much you swayed on each side, and the coach tells you which side was steadier.
 - If it can't see a pose clearly, it times that step instead of getting stuck. A voice-only mode works with no camera.
 
 ## Install as an app
@@ -98,7 +99,7 @@ Run the tests with `node --test test/*.test.mjs` (Node 22 or newer).
 - `figures.js`: the reference figure for each pose, shown on the camera screen.
 - `manifest.webmanifest`, `sw.js`, `icons/`: the installable app shell and offline cache.
 - `coach.js`: joint-angle maths, the routines and the session engine. It has no DOM code, so it can be tested under Node.
-- `steady.js`: the steadiness measure (sway of the shoulders and hips) and the Steady Sound drone. Add `steady: true` to a hold pose to use it.
+- `steady.js`: the steadiness measure (sway of the shoulders and hips) and the Steady Sound drone. Add `steady: true` to a hold pose to use it. It also compares left with right for poses that have `sides`.
 - `progress.js`: practice log format, merging two copies, trends and suggestions. Plain logic, no browser code.
 - `plans.js`: the plans and the calendar reminder. To add a plan, add an entry to `PLANS` and its Hindi to `hi.js`.
 - `meditate.js`: meditation scripts and the engine that times them. To add one, add an entry to `MEDITATIONS`, its Hindi to `hi.js`, and rebuild the voice.
