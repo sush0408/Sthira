@@ -101,6 +101,41 @@ details>div{padding:0 16px 16px}
 #install button,.ghost{min-height:44px;border-radius:12px;border:1px solid var(--soft);background:transparent;padding:0 16px;font-size:15px;white-space:nowrap}
 .ghost:disabled{opacity:.5}
 
+/* plans */
+.mico .fig{width:50px;height:auto}.mico .fig path{stroke:var(--ink)}.mico .fig .solid{fill:var(--ink)}.mico .fig .far{stroke:light-dark(#a89c8d,#857867)}
+.bar{display:block;height:6px;border-radius:3px;background:var(--fill);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--sun)}
+.pday{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;border:0;border-top:1px solid var(--line);background:transparent;padding:6px 0;text-align:left;line-height:1.25}
+.pday>i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--fill);font-style:normal;font-weight:700;font-size:15px}
+.pday.done>i{background:var(--sun);color:#221a12}.pday.next>i{outline:2px solid var(--ink);outline-offset:2px}
+.pday .small{display:block;color:var(--soft);font-size:14px}
+input[type=time]{min-height:48px;font:600 17px Mukta,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:12px;padding:0 12px}
+a.ghost{display:inline-grid;place-items:center;text-decoration:none;color:var(--ink);font-weight:600}
+
+/* meditation and sound */
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.mrow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);line-height:1.3;transition:transform .25s var(--ease)}
+.mrow:active{transform:scale(.98)}
+.mrow b{display:block;font-size:17px;font-weight:700}.mrow .small{font-size:14px;color:var(--soft);font-weight:400}
+.mico{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--fill)}
+.mico svg{width:36px;height:36px}.mico svg:not(.fig) :is(path,circle){fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.mico svg:not(.fig) .hot{stroke:var(--acc)}
+.thumb .mico{width:100%;height:auto;aspect-ratio:200/128;border-radius:0;background:transparent}.thumb .mico svg{width:auto;height:72%}
+.band .mico{width:auto;height:120px;background:transparent}.band .mico svg{width:96px;height:96px}
+.snd{border:1px solid var(--line);border-radius:14px;padding:4px 14px 14px;margin:14px 0}
+.card .snd{border:0;padding:0;margin:0}
+.snd .line{display:flex;gap:8px;align-items:center}.snd .line select,.snd .line input{flex:1;min-width:0}
+.apps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.apps a{display:grid;place-items:center;text-decoration:none;color:var(--ink);font-weight:600}
+#stage.med #ref,#stage.med #blind,#stage.med #guide,#stage.med:not(.chain) #skip{display:none}
+#stage.med #cv,#stage.med #flip{display:none}
+#stage.med #bot{top:84px;grid-template-rows:1fr auto auto;align-items:center;background:none}
+#stage.med #ring{width:min(58vw,38vh,300px);transform:scale(var(--sz,1));transition:transform var(--ph,1s) ease-in-out}
+#stage.med.breath #ring{animation:none;transform:none}
+#stage.med #num{font-size:min(15vw,10vh,76px);font-weight:600}
+#stage.med #sub{font-size:18px}#stage.med #sub:empty{display:none}
+#stage.med #cue{display:grid;place-items:center;min-height:4em;padding:0 12px}
+#stage.med #ring circle+circle{transition:none}
+#ctl #music[aria-pressed=false]{opacity:.6}
+
 /* progress */
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .nums div{display:grid;align-content:start}
@@ -146,6 +181,7 @@ details>div{padding:0 16px 16px}
 .seg label{flex:1;text-align:center;min-height:42px;display:grid;place-items:center;border-radius:10px;font-weight:600;font-size:15px;line-height:1.15;cursor:pointer;color:var(--soft);transition:background .2s,color .2s}
 .seg label:has(:checked){background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0003}
 .steps li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);animation:rise .4s var(--ease) both;animation-delay:calc(var(--i,0)*35ms)}
+#b-list li{animation:none}
 .steps .thumb{flex:none;width:68px;padding:2px 4px}
 .grow{flex:1;line-height:1.2}
 .grow i{display:block;font-size:13px;opacity:.75;font-style:normal;margin-top:2px}
@@ -159,7 +195,7 @@ details>div{padding:0 16px 16px}
 #msg{color:var(--acc);font-weight:600;margin:8px 0 0;font-size:15px;line-height:1.35}
 #msg:empty{display:none}
 .f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
-input[type=text],select{width:100%;min-height:48px;font:16px Mukta,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:12px;padding:0 12px}
+input:is([type=text],[type=url]),select{width:100%;min-height:48px;font:16px Mukta,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:12px;padding:0 12px}
 .stepper{display:flex;align-items:center;gap:2px;flex:none}
 .stepper b{min-width:4.2em;text-align:center;font-size:15px}
 .ib{width:44px;height:44px;border-radius:12px;border:0;background:var(--fill);font-size:20px;line-height:1;flex:none}
@@ -230,7 +266,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #cue{font-size:clamp(19px,4.8vmin,28px);line-height:1.25;font-weight:600;min-height:2.5em;text-align:center;text-wrap:balance;max-width:26em}
 #cue.in{animation:rise .35s var(--ease)}
 #cue.long{font-size:17px;line-height:1.35}
-#ctl{display:flex;gap:8px;justify-content:center;width:100%;max-width:460px;text-shadow:none}
+#ctl{display:flex;gap:6px;justify-content:center;width:100%;max-width:460px;text-shadow:none}
 #ctl button{flex:1;display:grid;justify-items:center;gap:3px;min-height:56px;padding:6px 2px;border:0;border-radius:14px;background:#fff8e81f;font-size:13px;transition:transform .2s var(--ease),background .2s}
 #ctl button:active{transform:scale(.92);background:#fff8e83d}
 #ctl button[hidden]{display:none}
@@ -254,13 +290,13 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #fin .tick i:nth-child(odd){background:#f6b21b}
 #st-sides{width:min(86vw,360px);display:grid;gap:10px}
 #st-sides p{font-size:16px;font-weight:600;line-height:1.3;text-wrap:balance}
-#st-sides .bar{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:4px}
-#st-sides .bar i{height:10px;background:#fff8e826;border-radius:5px 0 0 5px;display:flex;justify-content:flex-end;overflow:hidden}
-#st-sides .bar i+i{border-radius:0 5px 5px 0;justify-content:flex-start}
-#st-sides .bar u{background:#ff86b0}
-#st-sides .bar .best u{background:#f6b21b}
-#st-sides .bar span,#st-sides small{font-size:14px;line-height:1.3}
-#st-sides .bar span{text-align:left}#st-sides .bar span:last-child{text-align:right}
+#st-sides .lr{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:4px}
+#st-sides .lr i{height:10px;background:#fff8e826;border-radius:5px 0 0 5px;display:flex;justify-content:flex-end;overflow:hidden}
+#st-sides .lr i+i{border-radius:0 5px 5px 0;justify-content:flex-start}
+#st-sides .lr u{background:#ff86b0}
+#st-sides .lr .best u{background:#f6b21b}
+#st-sides .lr span,#st-sides small{font-size:14px;line-height:1.3}
+#st-sides .lr span{text-align:left}#st-sides .lr span:last-child{text-align:right}
 #st-sides small{opacity:.85}
 #fin b{font-size:40px;line-height:1.1}
 #fin p{font-size:18px;margin:0}
@@ -281,6 +317,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   #ring{width:34vmin}#num{font-size:15vmin}
   #cue{text-align:left;min-height:0}
   #stage[data-kind=frame] #cue{text-align:center}
+  #stage.med #bot{top:60px;grid-template-rows:1fr auto;grid-template-columns:auto 1fr}#stage.med #ring{width:44vh}#stage.med #num{font-size:13vh}
   #ctl{grid-column:1/-1;justify-self:center}#ctl button{min-height:48px;grid-auto-flow:column;align-items:center;gap:6px}
   #guide{inset:20% 5% 30%}#blind{inset:70px 24px 48%}
   #intro{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"f n" "f t" "f s" "f h" "f b" "f g";column-gap:28px;justify-items:start;text-align:left;padding:16px max(22px,env(safe-area-inset-right)) 70px max(22px,env(safe-area-inset-left))}
@@ -300,6 +337,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
     <div class="hrow"><h1>Sthira</h1><button id="lang" lang="hi">हिन्दी</button></div>
     <button id="today"></button>
     <div id="days" class="days"></div>
+    <h2>Plans</h2>
+    <div id="plans" class="mlist"></div>
     <h2>Session library</h2>
     <div id="chips" class="scroll" role="group" aria-label="Focus"></div>
     <div id="lib" class="lib"></div>
@@ -329,6 +368,13 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
     <div id="install" class="card" hidden><span class="small" id="install-t">Add Sthira to your home screen. It then opens full screen and works offline.</span><button id="install-b">Install</button></div>
     <p class="small soft">This is a practice guide, not a teacher or medical advice. Move gently and stop if anything hurts.</p>
   </section>
+  <section id="t-meditate" hidden>
+    <div class="hrow"><h1>Meditate</h1></div>
+    <div id="med"></div>
+    <h2>Background sound</h2>
+    <div class="card"><div class="snd" data-for="med"></div></div>
+    <p class="small soft">Meditation can support wellbeing but does not replace medical care. If a practice makes you feel worse, stop and open your eyes.</p>
+  </section>
   <section id="t-progress" hidden></section>
   <section id="t-settings" hidden>
     <div class="hrow"><h1>Settings</h1></div>
@@ -343,7 +389,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
       <div class="seg" id="rate" role="radiogroup" aria-labelledby="rate-l"></div>
       <div class="row" style="margin-top:6px"><button class="ghost" id="v-test">Test voice</button></div>
       <p class="small" id="v-note" role="status" style="margin:8px 0 0;color:var(--acc);font-weight:600"></p>
-      <p class="small soft" style="margin:8px 0 0">No sound? Check the Sound button in the session is not on Muted, turn up the media volume and switch off silent mode.</p>
+      <p class="small soft" style="margin:8px 0 0">No sound? Check the Voice button in the session is not on Muted, turn up the media volume and switch off silent mode.</p>
     </div>
     <div class="card">
       <h2>Coaching</h2>
@@ -354,6 +400,13 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
       <span class="f" id="hum-l">Steady Sound</span>
       <div class="seg" id="hum" role="radiogroup" aria-labelledby="hum-l"></div>
       <p class="small soft" style="margin:8px 0 0">With the camera on, a soft hum plays in tree, warrior two, chair and plank. It drifts out of tune when you wobble and settles as you become still.</p>
+    </div>
+    <div class="card">
+      <h2>Daily reminder</h2>
+      <p class="small soft">Pick a time and add a repeating entry to your calendar. To stop it, delete the entry there.</p>
+      <label class="f" for="rm-at">Time</label>
+      <input type="time" id="rm-at" value="07:00">
+      <div class="row"><a class="ghost" id="rm-g" target="_blank" rel="noopener">Google Calendar</a><button class="ghost" id="rm-f">Other calendar</button></div>
     </div>
     <div class="card">
       <h2>Your data</h2>
@@ -380,6 +433,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 </div></main>
 <nav id="tabs" aria-label="Main">
   <button data-tab="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="2.5"/><path d="M12 10v5M12 11l-5 4M12 11l5 4M4 20c3-4 13-4 16 0z"/></svg>Practice</button>
+  <button data-tab="meditate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19c-5 0-8-3-9-7 3 0 5 1 6 2-1-3 1-7 3-9 2 2 4 6 3 9 1-1 3-2 6-2-1 4-4 7-9 7z"/></svg>Meditate</button>
   <button data-tab="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></svg>Progress</button>
   <button data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>Settings</button>
 </nav>
@@ -390,6 +444,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   <div class="foot"><div class="cta"><button id="go-cam">Start with camera</button><button id="go-voice" class="ghost">Voice only</button></div><p id="msg" role="status"></p></div>
 </div></div>
 
+<div class="sheet" id="sh-plan"><div class="panel" role="dialog" aria-modal="true" aria-label="Plan">
+  <button class="x" data-close aria-label="Close">×</button>
+  <div class="body" id="p-body"></div>
+  <div class="foot"><div class="cta"><button id="p-go"></button><button id="p-stop" class="ghost">Leave plan</button></div></div>
+</div></div>
+
 <div class="sheet" id="sh-build"><div class="panel" role="dialog" aria-modal="true" aria-label="Build a session">
   <button class="x" data-close aria-label="Close">×</button>
   <div class="body">
@@ -398,7 +458,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
     <input type="text" id="b-name" maxlength="40" autocomplete="off">
     <p class="small meta" id="b-total" style="margin-top:10px"></p>
     <ol class="steps" id="b-list"></ol>
-    <div class="row"><button class="ghost" id="b-add">Add a pose</button></div>
+    <div class="row"><button class="ghost" id="b-add" aria-expanded="false">Add a pose</button><button class="ghost" id="b-med" aria-expanded="false">Add a meditation</button></div>
     <div id="b-pick" hidden></div>
   </div>
   <div class="foot"><div class="cta"><button id="b-save">Save session</button></div></div>
@@ -427,7 +487,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
     <div id="ctl">
       <button id="pause"><svg viewBox="0 0 24 24"><path id="pause-i" d="M8 5v14M16 5v14"/></svg><span id="pause-t">Pause</span></button>
       <button id="skip"><svg viewBox="0 0 24 24"><path d="M6 5l9 7-9 7zM18 5v14"/></svg><span>Skip</span></button>
-      <button id="voice"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="voice-i" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg><span id="voice-t">Sound</span></button>
+      <button id="voice"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="voice-i" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg><span id="voice-t">Voice</span></button>
+      <button id="music" hidden><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Music</span></button>
       <button id="flip"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0113.7-5.7L20 8M20 4v4h-4M20 12a8 8 0 01-13.7 5.7L4 16M4 20v-4h4"/></svg><span>Flip</span></button>
       <button id="end"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span>End</span></button>
     </div>
@@ -438,6 +499,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
     <div class="tick"><i style="--a:0deg"></i><i style="--a:45deg"></i><i style="--a:90deg"></i><i style="--a:135deg"></i><i style="--a:180deg"></i><i style="--a:225deg"></i><i style="--a:270deg"></i><i style="--a:315deg"></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M30 52l14 14 27-30"/></svg></div>
     <b>Session done</b>
     <p>Take a moment before you get up.</p>
+    <p id="fin-plan" hidden></p>
     <p id="st-still" hidden></p>
     <div id="st-sides" hidden></div>
     <div id="stats"><div><strong id="st-min"></strong><span>minutes</span></div><div><strong id="st-n"></strong><span>sessions</span></div><div><strong id="st-streak"></strong><span>day streak</span></div></div>
@@ -449,13 +511,16 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 <video id="vid" playsinline muted hidden></video>
 
 <script type="module">
-import { POSES, TEMPLATES, FOCUS, buildRoutine, Session, features } from './coach.js'
+import { POSES, TEMPLATES, FOCUS, buildRoutine, Session, features, medOf, nearest } from './coach.js'
 import { Drone } from './steady.js'
 import { FIGS, PARTS, partAttrs, figureAt, figureSVG } from './figures.js'
 import { hi } from './hi.js'
 import { VoicePack } from './voice.js'
 import { cleanData, merge, toCSV, summary, balance, trends, say as sayTrend, suggest, weekLine } from './progress.js'
 import { Drive } from './drive.js'
+import { MEDITATIONS, Meditation, buildMeditation, isMed } from './meditate.js'
+import { PLANS, findPlan, daySession, planStatus, calendarLink, calendarFile, validTime } from './plans.js'
+import { Music, TRACKS, APPS, bowl, cleanLink } from './music.js'
 import { GOOGLE_CLIENT_ID } from './config.js'
 {
 const $ = id => document.getElementById(id)
@@ -490,10 +555,22 @@ let voiceOn = store.get('voice') !== '0'
 const logs = () => getJSON('log', []).filter(e => e && e.t)
 let goal = +store.get('goal') || 3
 const date = (t, o) => new Date(t).toLocaleDateString(LOC, o)
+// plans: the current one takes over the card at the top until today's session is done
+let planDay = null // 'plan:day' while the open session belongs to a plan
+const planNow = () => planStatus(getJSON('plan', null), logs())
+const dayText = d => { const def = daySession(d); return `${isMed(def.id) ? d[1] : buildRoutine(def, d[1]).mins} min` }
 function showToday() {
-  const log = logs(), s = summary(log), { def, why } = suggest(log), r = buildRoutine(def)
-  $('today').dataset.id = def.id
-  $('today').innerHTML = `${figureSVG(def.cover)}<span>Suggested for you</span><b>${esc(def.name)}</b><span>${r.mins} min · ${r.steps.length} steps</span><span>${esc(why)}</span><em>Open</em>`
+  const log = logs(), s = summary(log), st = planNow(), onPlan = st && !st.finished && !st.today
+  if (onPlan) {
+    const d = st.plan.days[st.next], def = daySession(d)
+    $('today').dataset.id = 'plan'
+    $('today').innerHTML = `${figureSVG(def.cover || (def.lying ? 'rest' : 'seatedbreath'))}<span>Day ${st.next + 1} of ${st.plan.days.length}</span><b>${esc(def.name)}</b><span>${dayText(d)}</span><span>${esc(st.plan.name)}</span><em>Open</em>`
+  } else {
+    const { def, why } = suggest(log), r = buildRoutine(def)
+    $('today').dataset.id = def.id
+    $('today').innerHTML = `${figureSVG(def.cover)}<span>${st?.finished ? 'Plan finished. What next?' : st ? `Day ${st.next} done. Want a little more?` : 'Suggested for you'}</span><b>${esc(def.name)}</b><span>${r.mins} min · ${r.steps.length} steps</span><span>${esc(why)}</span><em>Open</em>`
+  }
+  $('plans').innerHTML = PLANS.map(p => { const on = st?.plan === p; return `<button class="mrow" data-id="${p.id}"><span class="mico" aria-hidden="true">${figureSVG(p.cover)}</span><span class="grow"><b>${p.name}</b><span class="small">${on ? (st.finished ? 'Finished' : `${st.done.size} of ${p.days.length} days done`) : `${p.days.length} days · ${p.level}`}</span>${on ? `<span class="bar"><i style="width:${Math.round(st.done.size / p.days.length * 100)}%"></i></span>` : ''}</span></button>` }).join('')
   $('days').innerHTML = s.week.map(d => `<div>${esc(date(d.from, { weekday: 'narrow' }))}<i class="${d.min ? 'on' : ''}${d.today ? ' now' : ''}" role="img" aria-label="${esc(date(d.from, { weekday: 'long' }))}: ${d.min} min">${d.min || ''}</i></div>`).join('')
 }
 const spark = a => {
@@ -509,7 +586,7 @@ function showProgress() {
   const how = '<p class="small soft" style="margin:12px 0 0">Measured by the camera, so treat small changes as noise. A trend needs 6 sessions with the same pose, and keeping the phone in the same spot helps.</p>'
   el.innerHTML = `<div class="hrow"><h1>Progress</h1></div>
     <div class="card"><div class="nums"><div><strong>${s.days} / ${goal}</strong><span>days this week</span></div><div><strong>${s.min}</strong><span>min this week</span></div><div><strong>${streak()}</strong><span>day streak</span></div></div>
-      <p class="soft" style="margin:10px 0 0">${weekLine(s)}</p></div>
+      <p class="soft" style="margin:10px 0 0">${weekLine(s)}</p>${s.still ? `<p class="soft" style="margin:2px 0 0">${s.still} min of it meditation.</p>` : ''}</div>
     <div class="card"><h2>Minutes per week</h2><div class="bars" role="img" aria-label="Minutes per week: ${s.weeks.map(w => esc(date(w.from, { day: 'numeric', month: 'short' })) + ' ' + w.min).join(', ')}">${s.weeks.map(w => `<div>${w.min || ''}<i style="height:${Math.round(w.min / max * 82)}%"></i></div>`).join('')}</div>
       <div class="wk" aria-hidden="true">${s.weeks.map((w, i) => `<span>${i % 2 ? esc(date(w.from, { day: 'numeric', month: 'short' })) : ''}</span>`).join('')}</div></div>
     ${changed.length ? `<div class="card"><h2>What has changed</h2>${changed.map(t => row(t, moved(t))).join('')}${how}</div>` : ''}
@@ -521,10 +598,36 @@ function showProgress() {
 }
 function showTab(t) {
   for (const b of $('tabs').children) b.dataset.tab === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')
-  for (const k of ['practice', 'progress', 'settings']) $('t-' + k).hidden = k !== t
-  if (t === 'progress') showProgress(); if (t === 'practice') showToday(); if (t === 'settings') fillVoices()
+  stopPreview()
+  for (const k of ['practice', 'meditate', 'progress', 'settings']) $('t-' + k).hidden = k !== t
+  if (t === 'progress') showProgress(); if (t === 'practice') showToday(); if (t === 'settings') fillVoices(); if (t === 'meditate') showMed()
   document.querySelector('main').scrollTop = 0
 }
+let plan = null
+function showPlan() {
+  const st = planNow(), on = st?.plan === plan
+  $('p-body').innerHTML = `<div class="band">${figureSVG(plan.cover)}</div><h2>${plan.name}</h2><p class="small meta">${plan.days.length} days · ${plan.level}</p><p>${plan.desc}</p><p class="small soft">One session a day. If you miss a day, just carry on where you left off.</p>
+    ${plan.days.map((d, i) => { const done = on && st.done.has(i), next = on && i === st.next; return `<button class="pday${done ? ' done' : ''}${next ? ' next' : ''}" data-d="${i}"><i>${done ? '✓' : i + 1}</i><span class="grow">${daySession(d).name}<span class="small">${dayText(d)}${done ? ' · done' : ''}</span></span></button>` }).join('')}`
+  $('p-go').textContent = !on ? 'Start this plan' : st.finished ? 'Start again' : `Open day ${st.next + 1}`
+  $('p-stop').hidden = !on
+}
+function setPlan(id) { store.set('plan', JSON.stringify({ id, t: Date.now() })); refresh(); syncDrive(true) }
+function openDay(p, i) {
+  const d = p.days[i], on = planNow()?.plan === p
+  cur = daySession(d); scale = isMed(cur.id) ? 1 : d[1]; planMins = isMed(cur.id) ? d[1] : 0
+  planDay = on ? p.id + ':' + i : null // looking at a day of a plan that was not started is only practice
+  closeSheets(); showDetail(); $('d-body').scrollTop = 0; openSheet('sh-detail'); if (recorded() && voiceOn) rec.load().catch(() => {})
+}
+$('plans').addEventListener('click', e => { const b = e.target.closest('.mrow'); if (b) { plan = findPlan(b.dataset.id); showPlan(); $('p-body').scrollTop = 0; openSheet('sh-plan') } })
+$('p-body').addEventListener('click', e => { const b = e.target.closest('.pday'); if (b) openDay(plan, +b.dataset.d) })
+$('p-go').onclick = () => { const st = planNow(); if (st?.plan !== plan || st.finished) setPlan(plan.id); openDay(plan, planNow().next) }
+$('p-stop').onclick = () => { setPlan(''); closeSheets() }
+// daily reminder, as a repeating calendar entry
+const remind = () => [$('rm-at').value, location.origin + location.pathname, LANG === 'hi' ? 'Sthira: योग का समय' : 'Time for yoga with Sthira']
+const showRemind = () => { const ok = validTime($('rm-at').value); $('rm-f').disabled = !ok; if (ok) $('rm-g').href = calendarLink(...remind()); else $('rm-g').removeAttribute('href') }
+$('rm-at').value = validTime(store.get('remind') || '') ? store.get('remind') : '07:00'
+$('rm-at').onchange = () => { if (validTime($('rm-at').value)) store.set('remind', $('rm-at').value); showRemind() }
+$('rm-f').onclick = () => giveFile('sthira-reminder.ics', 'text/calendar', calendarFile(...remind()))
 const refresh = () => { showToday(); if (!$('t-progress').hidden) showProgress() }
 
 // session library: built-in templates plus the person's own saved sessions
@@ -537,21 +640,24 @@ const PLACE = {
 let customs = getJSON('custom', []).filter(c => c && Array.isArray(c.items))
 let filter = 'All', cur = null, scale = 1, routine = null, draft = null
 const isMine = d => String(d.id).startsWith('c-')
-const findDef = id => TEMPLATES.find(t => t.id === id) || customs.find(t => t.id === id)
+const findDef = id => TEMPLATES.find(t => t.id === id) || MEDITATIONS.find(t => t.id === id) || customs.find(t => t.id === id)
 function focusOf(def) {
   if (def.focus) return def.focus
-  const n = {}; for (const [id] of def.items) { const f = POSES[id]?.focus[0]; if (f) n[f] = (n[f] || 0) + 1 }
+  const n = {}; for (const [id] of def.items) { const f = medOf(id) ? 'Calm' : POSES[id]?.focus[0]; if (f) n[f] = (n[f] || 0) + 1 }
   return Object.keys(n).sort((a, b) => n[b] - n[a])[0] || 'Full body'
 }
-const matches = (def, f) => f === 'All' || focusOf(def) === f || def.items.filter(([id]) => POSES[id]?.focus.includes(f)).length * 2 >= def.items.length
+const matches = (def, f) => f === 'All' || focusOf(def) === f || def.items.filter(([id]) => medOf(id) ? f === 'Calm' : POSES[id]?.focus.includes(f)).length * 2 >= def.items.length
+// picture for an item: a figure for a pose, an icon for a meditation
+const pic = (id, flip) => medOf(id) ? mico(medOf(id).icon) : figureSVG(id, flip)
+const coverOf = def => figureSVG(def.cover || def.items.find(([id]) => POSES[id])?.[0] || (medOf(def.items[0]?.[0])?.lying ? 'rest' : 'seatedbreath'))
 function tcard(def, i) {
   const r = buildRoutine(def)
-  return `<button class="tcard" data-id="${esc(def.id)}" ><span class="thumb">${figureSVG(def.cover || def.items[0]?.[0])}</span><b>${esc(def.name)}</b><span class="small">${r.mins} min · ${r.steps.length} steps</span><span class="tag">${esc(focusOf(def))}${def.level ? ' · ' + esc(def.level) : ''}</span></button>`
+  return `<button class="tcard" data-id="${esc(def.id)}" ><span class="thumb">${coverOf(def)}</span><b>${esc(def.name)}</b><span class="small">${r.mins} min · ${r.steps.length} steps</span><span class="tag">${esc(focusOf(def))}${def.level ? ' · ' + esc(def.level) : ''}</span></button>`
 }
 function showLib() {
   $('chips').innerHTML = ['All', ...FOCUS].map(f => `<button class="chip${f === filter ? ' on' : ''}" data-f="${f}" aria-pressed="${f === filter}">${f}</button>`).join('')
   $('lib').innerHTML = TEMPLATES.filter(t => matches(t, filter)).map(tcard).join('')
-  $('mine').innerHTML = customs.filter(t => matches(t, filter)).map(tcard).join('') + '<button class="tcard new" data-id="new"><span class="thumb plus">+</span><b>Build your own</b><span class="small">Pick the poses and times</span></button>'
+  $('mine').innerHTML = customs.filter(t => matches(t, filter)).map(tcard).join('') + '<button class="tcard new" data-id="new"><span class="thumb plus">+</span><b>Build your own</b><span class="small">Mix poses and meditation</span></button>'
 }
 // sheets behave as dialogs: the page behind is inert, focus moves in and comes back, Escape closes
 let opener = null
@@ -562,7 +668,8 @@ function openSheet(id) {
   setTimeout(() => $(id).querySelector('.x')?.focus(), 60)
 }
 function closeSheets(only) {
-  (only ? [only] : [...document.querySelectorAll('.sheet.open')]).forEach(el => el.classList.remove('open'))
+  stopPreview()
+  ;(only ? [only] : [...document.querySelectorAll('.sheet.open')]).forEach(el => el.classList.remove('open'))
   if (!document.querySelector('.sheet.open')) { setInert(document.body.classList.contains('on')); const o = opener; opener = null; if (o?.isConnected && !document.body.classList.contains('on')) o.focus() }
 }
 document.addEventListener('click', e => { if (e.target.classList?.contains('sheet') || e.target.closest?.('[data-close]')) closeSheets(e.target.closest('.sheet')) })
@@ -573,19 +680,85 @@ document.addEventListener('keydown', e => {
   if (e.key === ' ' && document.body.classList.contains('on') && !e.target.closest('button, input, select')) { e.preventDefault(); $('pause').click() }
 })
 function showDetail() {
+  $('go-cam').hidden = isMed(cur.id); $('go-voice').textContent = isMed(cur.id) ? 'Begin' : 'Voice only'; $('go-voice').classList.toggle('ghost', !isMed(cur.id))
+  if (isMed(cur.id)) return showMedDetail()
   routine = buildRoutine(cur, scale)
-  $('d-body').innerHTML = `<div class="band">${figureSVG(cur.cover || cur.items[0]?.[0])}</div>
+  const noCam = routine.place === 'none'; $('go-cam').hidden = noCam; if (noCam) { $('go-voice').textContent = 'Begin'; $('go-voice').classList.remove('ghost') }
+  $('d-body').innerHTML = `<div class="band">${coverOf(cur)}</div>
     <h2>${esc(cur.name)}</h2>
     <p class="small meta">${routine.mins} min · ${routine.steps.length} steps · ${esc(focusOf(cur))}${cur.level ? ' · ' + esc(cur.level) : ''}</p>
     ${cur.desc ? `<p>${esc(cur.desc)}</p>` : ''}
     <div class="seg" role="radiogroup" aria-label="Length">${SCALES.map(([v, l]) => `<label><input type="radio" name="len" value="${v}"${v === scale ? ' checked' : ''}>${l}</label>`).join('')}</div>
-    <p class="small">${PLACE[routine.place]}</p>
-    <ol class="steps">${routine.steps.map((p, i) => `<li style="--i:${i}"><span class="thumb">${figureSVG(p.id, p.flip)}</span><span class="grow">${esc(p.name)}<i>${p.sk} · ${p.ready ? 'camera tracked' : 'timed'}</i></span><span class="amt">${p.target} ${p.kind === 'reps' ? 'times' : 'sec'}</span></li>`).join('')}</ol>
+    ${noCam ? '' : `<p class="small">${PLACE[routine.place]}</p>`}
+    <div class="snd" data-for="yoga"></div>
+    <ol class="steps">${routine.steps.map((p, i) => `<li style="--i:${i}"><span class="thumb">${p.med ? mico(p.med.icon) : figureSVG(p.id, p.flip)}</span><span class="grow">${esc(p.name)}<i>${p.med ? 'Meditation' : `${p.sk} · ${p.ready ? 'camera tracked' : 'timed'}`}</i></span><span class="amt">${p.med ? p.mins + ' min' : p.target + (p.kind === 'reps' ? ' times' : ' sec')}</span></li>`).join('')}</ol>
     <div class="row"><button class="ghost" id="d-edit">Customise</button><button class="ghost" id="d-share">Share</button>${isMine(cur) ? '<button class="ghost" id="d-del">Delete</button>' : ''}</div>
     <div id="d-link" hidden><label class="f" for="d-url">Link to this session</label><input type="text" id="d-url" readonly><p class="small" id="d-copied" role="status" style="margin:8px 0 0"></p></div>`
-  $('msg').textContent = ''; $('go-cam').disabled = $('go-voice').disabled = !routine.steps.length
+  showSound(); $('msg').textContent = ''; $('go-cam').disabled = $('go-voice').disabled = !routine.steps.length
 }
+// meditation
+const ICONS = {
+  breath: '<circle cx="18" cy="18" r="15"/><circle cx="18" cy="18" r="9.5"/><circle class="hot" cx="18" cy="18" r="4"/>',
+  body: '<circle class="hot" cx="6" cy="20" r="3"/><path d="M11 21h13l8 1M13 21l6 4M3 29h30"/><path class="hot" d="M12 14c2-2 4 2 6 0s4 2 6 0"/>',
+  heart: '<path class="hot" d="M18 30C8 23 4 18 4 12.500a7 7 0 0114-2.500 7 7 0 0114 2.500C32 18 28 23 18 30z"/>',
+  moon: '<path d="M29 22A13 13 0 1114 7a10 10 0 0015 15z"/><path class="hot" d="M26 6v6M23 9h6"/>',
+  wave: '<path d="M3 24c5 0 5-13 11-13s7 13 19 13"/><path class="hot" d="M3 30h30"/>',
+  box: '<path d="M7 7h22v22H7z"/><circle class="hot" cx="7" cy="7" r="3"/>',
+  nadi: '<path d="M18 4c-3 7-7 10-7 17M18 4c3 7 7 10 7 17"/><path class="hot" d="M11 21c0 6-6 5-6 11M25 21c0 6 6 5 6 11"/>',
+  hum: '<path d="M3 18h4M29 18h4"/><path class="hot" d="M9 12v12M13 7v22M18 11v14M23 7v22M27 12v12"/>',
+  bell: '<path d="M5 15h26c0 9-5 14-13 14S5 24 5 15z"/><path class="hot" d="M13 9c0-3 3-2 3-5M20 9c0-3 3-2 3-5"/>'
+}
+const mico = k => `<span class="mico" aria-hidden="true"><svg viewBox="0 0 36 36">${ICONS[k]}</svg></span>`
+let planMins = 0 // minutes set by a plan, until the person picks another length
+const medMins = def => { if (planMins && def.mins.includes(planMins)) return planMins; const n = getJSON('medmins', {})[def.id]; return def.mins.includes(n) ? n : def.def }
+function showMed() {
+  $('med').innerHTML = ['Guided', 'Breathing', 'Timer'].map((k, i) => `<h2${i ? ' style="margin-top:26px"' : ''}>${k === 'Timer' ? 'On your own' : k}</h2><div class="mlist">${MEDITATIONS.filter(m => m.kind === k).map(m => `<button class="mrow" data-id="${m.id}">${mico(m.icon)}<span><b>${m.name}</b><span class="small">${m.mins[0]} to ${m.mins.at(-1)} min</span></span></button>`).join('')}</div>`).join('')
+  showSound()
+}
+$('med').addEventListener('click', e => { const b = e.target.closest('.mrow'); if (b) pick(b.dataset.id) })
+function showMedDetail() {
+  const n = medMins(cur); routine = buildMeditation(cur, n)
+  $('d-body').innerHTML = `<div class="band">${mico(cur.icon)}</div><h2>${cur.name}</h2><p>${cur.desc}</p>
+    <div class="seg" role="radiogroup" aria-label="Minutes">${cur.mins.map(v => `<label><input type="radio" name="med" value="${v}"${v === n ? ' checked' : ''}>${v}</label>`).join('')}</div>
+    <p class="small">Minutes</p><div class="snd" data-for="med"></div>`
+  showSound(); $('msg').textContent = ''; $('go-voice').disabled = false
+}
+// background sound: one choice for yoga and one for meditation. 'own' leaves the music to another app.
+const sound = k => { const v = store.get('snd-' + k) || (k === 'med' ? 'tanpura' : 'off'); return v === 'own' || TRACKS[v] ? v : 'off' }
+const volume = () => store.get('vol') || 'medium'
+const playing = () => sound(routine?.med ? 'med' : 'yoga') // what the current session uses
+let music = null, preview = 0, bellOut = null
+const bells = () => { if (!bellOut) { bellOut = ac.createGain(); bellOut.connect(ac.destination) } return bellOut }
+function showSound() {
+  for (const box of document.querySelectorAll('.snd')) {
+    const k = box.dataset.for, v = sound(k), id = 'snd-' + k + (box.closest('#sh-detail') ? '-d' : '')
+    box.innerHTML = `<label class="f" for="${id}">${k === 'med' ? 'Sound during meditation' : 'Sound during yoga'}</label>
+      <div class="line"><select id="${id}" data-snd><option value="off">None</option>${Object.entries(TRACKS).map(([t, n]) => `<option value="${t}">${n}</option>`).join('')}<option value="own">My own music app</option></select>${TRACKS[v] ? `<button class="ghost" data-listen>${preview ? 'Stop' : 'Listen'}</button>` : ''}</div>
+      ${TRACKS[v] ? `<div class="seg" role="radiogroup" aria-label="Music volume">${[['low', 'Soft'], ['medium', 'Medium'], ['high', 'Loud']].map(([a, b]) => `<label><input type="radio" name="vol-${id}" data-vol value="${a}"${a === volume() ? ' checked' : ''}>${b}</label>`).join('')}</div>` : ''}
+      ${v === 'own' ? `<p class="small soft" style="margin:10px 0 0">Start your music, then come back here and begin. Sthira plays no music of its own and only talks over yours. Keep your phone off silent mode.</p>
+        <div class="apps">${store.get('mylink') ? `<a class="ghost" href="${esc(store.get('mylink'))}" target="_blank" rel="noopener">My playlist</a>` : ''}${APPS.map(([n, u]) => `<a class="ghost" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>
+        <label class="f" for="${id}-l">Playlist link, if you have a favourite</label><div class="line"><input type="url" id="${id}-l" data-link value="${esc(store.get('mylink') || '')}" autocomplete="off"><button class="ghost" data-savelink>Save</button></div><p class="small" data-linkmsg role="status" style="margin:6px 0 0"></p>` : ''}`
+    box.querySelector('select').value = v
+  }
+}
+function stopPreview() { if (!preview) return; clearTimeout(preview); preview = 0; music?.stop(); showSound() }
+document.addEventListener('change', e => {
+  const t = e.target, box = t.closest?.('.snd'); if (!box) return
+  if (t.matches('[data-snd]')) { const on = preview; store.set('snd-' + box.dataset.for, t.value); stopPreview(); showSound(); if (on && TRACKS[t.value]) listen(t.value) }
+  if (t.matches('[data-vol]')) { store.set('vol', t.value); if (preview) music.start(music.name, t.value); showSound() }
+})
+function listen(name) { unlock(); if (!ac) return; music ||= new Music(ac); music.duck(false); music.hold(false); music.start(name, volume()); preview = setTimeout(stopPreview, 20000); showSound() }
+document.addEventListener('click', e => {
+  const box = e.target.closest?.('.snd'); if (!box) return
+  if (e.target.matches('[data-listen]')) preview ? stopPreview() : listen(sound(box.dataset.for))
+  if (e.target.matches('[data-savelink]')) {
+    const raw = box.querySelector('[data-link]').value, url = cleanLink(raw)
+    if (url || !raw.trim()) { store.set('mylink', url || ''); showSound() }
+    else box.querySelector('[data-linkmsg]').textContent = 'Paste a share link from Spotify, Apple Music, YouTube Music, JioSaavn, Gaana or Amazon Music.'
+  }
+})
 function pick(id) {
+  planDay = null; planMins = 0
   if (id === 'new') return openBuilder(null)
   cur = findDef(id); if (!cur) return
   scale = 1; store.set('routine', id); showDetail(); $('d-body').scrollTop = 0; openSheet('sh-detail')
@@ -593,7 +766,8 @@ function pick(id) {
 }
 for (const id of ['lib', 'mine']) $(id).addEventListener('click', e => { const c = e.target.closest('.tcard'); if (c) pick(c.dataset.id) })
 $('chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) { filter = c.dataset.f; showLib() } })
-$('d-body').addEventListener('change', e => { if (e.target.name === 'len') { scale = +e.target.value; const y = $('d-body').scrollTop; showDetail(); $('d-body').scrollTop = y } })
+$('d-body').addEventListener('change', e => { if (e.target.name === 'med') { planMins = 0; store.set('medmins', JSON.stringify({ ...getJSON('medmins', {}), [cur.id]: +e.target.value })); showMedDetail() }
+  if (e.target.name === 'len') { scale = +e.target.value; const y = $('d-body').scrollTop; showDetail(); $('d-body').scrollTop = y } })
 $('d-body').addEventListener('click', e => {
   if (e.target.id === 'd-edit') openBuilder(cur)
   if (e.target.id === 'd-share') shareLink('s', { n: cur.name, i: cur.items, ...(cur.flow ? { f: 1 } : {}) }, 'd-link', 'd-url', 'd-copied')
@@ -606,31 +780,35 @@ $('d-body').addEventListener('click', e => {
 // builder: make or edit your own session
 const sideNote = (p, side) => !p.sided ? '' : side === 'a' ? 'one side' : side === 'b' ? 'other side' : 'both sides'
 function openBuilder(from) {
+  planDay = null
   if (from) draft = {
     id: isMine(from) ? from.id : null, name: isMine(from) ? from.name : from.name + ', my way',
-    items: from.items.filter(([id]) => POSES[id]).map(([id, t, side]) => {
+    items: from.items.filter(([id]) => POSES[id] || medOf(id)).map(([id, t, side]) => {
+      if (medOf(id)) return [id, nearest(medOf(id).mins, (t ?? medOf(id).def) * scale)]
       const p = POSES[id], raw = (t ?? p.def) * scale, n = p.kind === 'reps' ? Math.max(3, Math.round(raw)) : Math.max(10, Math.round(raw / 5) * 5)
       return side ? [id, n, side] : [id, n]
     })
   }
   else draft = getJSON('draft', null) || { id: null, name: 'My session', items: [] }
-  $('b-name').value = draft.name; $('b-pick').hidden = true; showBuilder(); closeSheets(); openSheet('sh-build')
+  $('b-name').value = draft.name; $('b-pick').hidden = true; for (const k of ['b-add', 'b-med']) $(k).setAttribute('aria-expanded', 'false')
+  showBuilder(); closeSheets(); openSheet('sh-build')
 }
 function showBuilder() {
   store.set('draft', JSON.stringify(draft))
   const r = buildRoutine(draft)
-  $('b-total').textContent = draft.items.length ? `${r.mins} min · ${r.steps.length} steps` : 'No poses yet. Add your first one below.'
+  $('b-total').textContent = draft.items.length ? `${r.mins} min · ${r.steps.length} steps` : 'Nothing here yet. Add a pose or a meditation below.'
   $('b-list').innerHTML = draft.items.map(([id, t, side], i) => {
-    const p = POSES[id]; if (!p) return ''
-    return `<li data-i="${i}"><span class="thumb">${figureSVG(id, side === 'b')}</span><span class="grow">${p.name}<i>${[sideNote(p, side), p.ready ? 'camera tracked' : 'timed'].filter(Boolean).join(' · ')}</i></span>
-      <span class="stepper"><button class="ib" data-a="dec" aria-label="Less">−</button><b>${t} ${p.kind === 'reps' ? 'times' : 'sec'}</b><button class="ib" data-a="inc" aria-label="More">+</button></span>
+    const med = medOf(id), p = med || POSES[id]; if (!p) return ''
+    return `<li data-i="${i}"><span class="thumb">${pic(id, side === 'b')}</span><span class="grow">${p.name}<i>${med ? 'Meditation' : [sideNote(p, side), p.ready ? 'camera tracked' : 'timed'].filter(Boolean).join(' · ')}</i></span>
+      <span class="stepper"><button class="ib" data-a="dec" aria-label="Less">−</button><b>${t} ${med ? 'min' : p.kind === 'reps' ? 'times' : 'sec'}</b><button class="ib" data-a="inc" aria-label="More">+</button></span>
       <span class="ops"><button class="ib" data-a="up" aria-label="Move up">↑</button><button class="ib" data-a="down" aria-label="Move down">↓</button><button class="ib" data-a="del" aria-label="Remove">×</button></span></li>`
   }).join('')
   $('b-save').disabled = !draft.items.length
 }
 $('b-list').addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b) return
-  const i = +b.closest('li').dataset.i, it = draft.items[i], p = POSES[it[0]], a = b.dataset.a, reps = p.kind === 'reps'
+  const i = +b.closest('li').dataset.i, it = draft.items[i], med = medOf(it[0]), a = b.dataset.a, reps = POSES[it[0]]?.kind === 'reps'
+  if (med && (a === 'inc' || a === 'dec')) { const m = med.mins; it[1] = m[Math.max(0, Math.min(m.length - 1, m.indexOf(nearest(m, it[1])) + (a === 'inc' ? 1 : -1)))]; return showBuilder() }
   if (a === 'inc') it[1] = Math.min(reps ? 30 : 300, it[1] + (reps ? 1 : 5))
   if (a === 'dec') it[1] = Math.max(reps ? 3 : 10, it[1] - (reps ? 1 : 5))
   if (a === 'del') draft.items.splice(i, 1)
@@ -639,15 +817,19 @@ $('b-list').addEventListener('click', e => {
   showBuilder()
 })
 $('b-name').addEventListener('input', e => { draft.name = e.target.value; store.set('draft', JSON.stringify(draft)) })
-$('b-add').onclick = () => {
-  const el = $('b-pick'); el.hidden = !el.hidden
-  if (!el.hidden) {
-    el.innerHTML = [['floor', 'On the mat'], ['stand', 'Standing']].map(([pos, title]) => `<h3>${title}</h3>` + Object.entries(POSES).filter(([, p]) => p.pos === pos).map(([id, p]) =>
-      `<button class="add" data-add="${id}"><span class="thumb">${figureSVG(id)}</span><span class="grow">${p.name}<i>${p.focus.join(', ')} · ${p.ready ? 'camera tracked' : 'timed'}</i></span><span class="ib" aria-hidden="true" style="display:grid;place-items:center">+</span></button>`).join('')).join('')
+const addRow = (id, name, note) => `<button class="add" data-add="${id}"><span class="thumb">${pic(id)}</span><span class="grow">${name}<i>${note}</i></span><span class="ib" aria-hidden="true" style="display:grid;place-items:center">+</span></button>`
+function openPicker(kind) {
+  const el = $('b-pick'), same = !el.hidden && el.dataset.kind === kind; el.hidden = same; el.dataset.kind = kind
+  for (const [id, k] of [['b-add', 'pose'], ['b-med', 'med']]) $(id).setAttribute('aria-expanded', String(!same && k === kind))
+  if (!same) {
+    el.innerHTML = kind === 'med' ? '<h3>Meditation</h3>' + MEDITATIONS.map(m => addRow(m.id, m.name, `${m.kind === 'Timer' ? 'On your own' : m.kind} · ${m.mins[0]} to ${m.mins.at(-1)} min`)).join('') : [['floor', 'On the mat'], ['stand', 'Standing']].map(([pos, title]) => `<h3>${title}</h3>` + Object.entries(POSES).filter(([, p]) => p.pos === pos).map(([id, p]) =>
+      addRow(id, p.name, `${p.focus.join(', ')} · ${p.ready ? 'camera tracked' : 'timed'}`)).join('')).join('')
     el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 }
-$('b-pick').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) { const id = b.dataset.add; draft.items.push([id, POSES[id].def]); showBuilder(); again(b, 'in') } })
+$('b-add').onclick = () => openPicker('pose')
+$('b-med').onclick = () => openPicker('med')
+$('b-pick').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) { const id = b.dataset.add; draft.items.push([id, (medOf(id) || POSES[id]).def]); showBuilder(); again(b, 'in') } })
 $('b-save').onclick = () => {
   if (!draft.items.length) return
   const def = { id: draft.id || 'c-' + Date.now(), name: draft.name.trim() || 'My session', items: draft.items }
@@ -664,10 +846,11 @@ async function shareLink(kind, data, boxId, inputId, noteId) {
   try { await navigator.clipboard.writeText(url); ok = true } catch {}
   $(noteId).textContent = ok ? 'Link copied. Anyone who opens it gets this in My sessions.' : 'Copy the link above and send it. Anyone who opens it gets this in My sessions.'
 }
-// Only known poses and sane numbers are accepted from a link.
+// Only known poses and meditations, and sane numbers are accepted from a link.
 function cleanDef(o) {
   if (!o || !Array.isArray(o.i)) return null
-  const items = o.i.slice(0, 60).filter(it => Array.isArray(it) && Object.hasOwn(POSES, it[0])).map(([id, t, side, cue]) => {
+  const items = o.i.slice(0, 60).filter(it => Array.isArray(it) && typeof it[0] === 'string' && (Object.hasOwn(POSES, it[0]) || medOf(it[0]))).map(([id, t, side, cue]) => {
+    const med = medOf(id); if (med) return [id, nearest(med.mins, +t || med.def)]
     const p = POSES[id], n = Math.min(p.kind === 'reps' ? 30 : 300, Math.max(3, Math.round(+t) || p.def)), out = [id, n]
     if (side === 'a' || side === 'b' || (o.f && typeof cue === 'string')) out[2] = side === 'a' || side === 'b' ? side : undefined
     if (o.f && typeof cue === 'string') out[3] = cue.slice(0, 120)
@@ -691,9 +874,9 @@ function openFromLink() {
   } catch {}
 }
 // your data: one file holds the log, your own sessions and the streak
-const allData = () => cleanData({ app: 'sthira', log: logs(), days: days(), n: +store.get('n') || 0, custom: customs, gone: getJSON('gone', []) })
+const allData = () => cleanData({ app: 'sthira', log: logs(), days: days(), n: +store.get('n') || 0, custom: customs, gone: getJSON('gone', []), plan: getJSON('plan', null) })
 function useData(d) {
-  store.set('log', JSON.stringify(d.log)); store.set('days', JSON.stringify(d.days)); store.set('n', d.n); store.set('gone', JSON.stringify(d.gone))
+  store.set('log', JSON.stringify(d.log)); store.set('days', JSON.stringify(d.days)); store.set('n', d.n); store.set('gone', JSON.stringify(d.gone)); store.set('plan', JSON.stringify(d.plan))
   customs = d.custom.map(c => { const k = cleanDef({ i: c.items, n: c.name, f: c.flow }); return k && { id: c.id, ...k } }).filter(Boolean); store.set('custom', JSON.stringify(customs))
   showLib(); refresh()
 }
@@ -718,7 +901,7 @@ $('x-del').onclick = async () => {
   if (Date.now() - delAt > 6000) { delAt = Date.now(); $('x-del').textContent = 'Tap again to delete everything here'; setTimeout(() => { $('x-del').textContent = 'Delete my data' }, 6000); return }
   delAt = 0; $('x-del').textContent = 'Delete my data'
   await drive?.disconnect(); store.set('gd', ''); showDrive()
-  useData({ log: [], days: [], n: 0, custom: [], gone: [] }); note2(GOOGLE_CLIENT_ID ? 'Deleted from this device. A copy in Google Drive stays there until you delete it in Drive.' : 'Deleted from this device.')
+  useData({ log: [], days: [], n: 0, custom: [], gone: [], plan: null }); note2(GOOGLE_CLIENT_ID ? 'Deleted from this device. A copy in Google Drive stays there until you delete it in Drive.' : 'Deleted from this device.')
 }
 // Google Drive. Google's sign-in lasts an hour; after that the next sync asks again.
 const drive = GOOGLE_CLIENT_ID ? new Drive(GOOGLE_CLIENT_ID, new URL('./', location.href.split('#')[0]).href) : null
@@ -744,7 +927,7 @@ $('gd-off').onclick = async () => { await drive.disconnect(); store.set('gd', ''
 seg('goal', 'goal', [2, 3, 4, 5, 7].map(n => [String(n), String(n)]), String(goal))
 $('goal').onchange = e => { goal = +e.target.value; store.set('goal', goal) }
 $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.tab) }
-$('today').onclick = () => pick($('today').dataset.id)
+$('today').onclick = () => { const st = planNow(); if ($('today').dataset.id === 'plan' && st && !st.finished) openDay(st.plan, st.next); else pick($('today').dataset.id) }
 
 // install as an app
 const top = (() => { try { return window.top === window } catch { return false } })()
@@ -793,8 +976,9 @@ function fillVoices() {
 window.claude?.use?.('tts').then(t => { tts = t; fillVoices() }).catch(() => {})
 try { speechSynthesis.addEventListener('voiceschanged', fillVoices) } catch {}
 function unlock() { // must run inside the tap, or iPhone stays silent
-  try { if (navigator.audioSession) navigator.audioSession.type = 'playback' } catch {} // heard on iPhone even with the silent switch on
+  try { if (navigator.audioSession) navigator.audioSession.type = playing() === 'own' ? 'ambient' : 'playback' } catch {} // playback is heard on iPhone even with the silent switch on; ambient mixes with another app's music
   try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume() } catch {}
+  if (playing() === 'own' && recorded()) return // a device voice could pause the other app
   try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u) } catch {}
 }
 function tone(f, at = 0, d = 0.1) {
@@ -946,6 +1130,7 @@ let refKey = '', refAt = 0, refRaf = 0, introAt = 0
 function drawRef() {
   refRaf = requestAnimationFrame(drawRef)
   if (!sess || sess.done) return
+  if (sess.e?.med) { refKey = ''; return }
   const id = sess.e ? sess.e.id : 'frame:' + sess.frame, flip = !!sess.e?.flip, key = id + (flip ? '*' : ''), fig = FIGS[id]
   if (key !== refKey) {
     refKey = key; refAt = performance.now(); $('ref').hidden = !fig
@@ -973,11 +1158,11 @@ function drawRef() {
 $('ref').onclick = () => $('ref').classList.toggle('big')
 $('in-go').onclick = () => { if (sess) { hush(); sess.skipIntro(clock()) } }
 function paint() {
-  const v = sess.view, cam = !sess.blindAll, kind = sess.done ? 'done' : v.kind
+  const v = sess.viewAt(clock()), cam = !sess.blindAll, kind = sess.done ? 'done' : v.kind
   if (P.kind !== kind) { P.kind = kind; stage.dataset.kind = kind }
   if (P.i !== v.i || P.kindCard !== kind) { // new step: title card and progress segments
     P.i = v.i; P.kindCard = kind
-    if (!sess.done && (kind === 'frame' || (!v.introUntil && !v.flow))) {
+    if (!sess.done && !v.med && (kind === 'frame' || (!v.introUntil && !v.flow))) {
       $('card-n').textContent = kind === 'frame' ? 'Camera check' : `Step ${v.i + 1} of ${v.n}`
       $('card-t').textContent = kind === 'frame' ? 'Fit your whole body in the frame' : v.name
       $('card-s').textContent = kind === 'frame' ? '' : v.sk
@@ -985,6 +1170,7 @@ function paint() {
     }
   }
   // before each pose: a full-screen explanation with the moving figure, which "Start now" cuts short
+  if (P.med !== !!v.med) { P.med = !!v.med; stage.classList.toggle('med', P.med); P.turn = P.ph = null; $('ring').style.setProperty('--sz', 1) } // a session can move in and out of meditation
   const now = clock(), intro = !sess.done && kind !== 'frame' && v.state === 'setup' && now < v.introUntil
   if (P.intro !== intro || (intro && P.introI !== v.i)) {
     P.intro = intro; P.introI = v.i; stage.classList.toggle('intro', intro)
@@ -997,26 +1183,30 @@ function paint() {
     if (P['s' + j] !== w) { P['s' + j] = w; segs[j].firstChild.style.width = w + '%' }
   }
   put($('name'), 'name', sess.done ? '' : v.name)
-  put($('sk'), 'sk', sess.done ? '' : kind === 'frame' ? 'Finding the best view' : `${v.sk} · ${v.i + 1} of ${v.n}`)
+  put($('sk'), 'sk', sess.done ? '' : v.med ? (v.n > 1 ? `Meditation · ${v.i + 1} of ${v.n}` : '') : kind === 'frame' ? 'Finding the best view' : `${v.sk} · ${v.i + 1} of ${v.n}`)
   const reps = v.kind === 'reps'
-  if (put($('num'), 'num', kind === 'frame' || sess.done ? '' : String(reps ? v.count : Math.max(0, Math.ceil(v.target - v.held)))) && reps && v.count) { again($('num'), 'pop'); tone(880) }
-  put($('sub'), 'sub', kind === 'frame' || sess.done ? '' : reps ? 'of ' + v.target : 'sec')
+  if (put($('num'), 'num', kind === 'frame' || sess.done ? '' : v.med ? v.big : String(reps ? v.count : Math.max(0, Math.ceil(v.target - v.held)))) && reps && v.count) { again($('num'), 'pop'); tone(880) }
+  put($('sub'), 'sub', kind === 'frame' || sess.done ? '' : v.med ? v.small : reps ? 'of ' + v.target : 'sec')
   const off = Math.round(C * (1 - Math.min(1, v.frac || 0)))
   if (P.off !== off) { P.off = off; $('arc').style.strokeDashoffset = off }
-  if (P.state !== v.state) {
+  if (v.med || sess.bells !== (P.bells || 0)) {
+    if (P.bells !== sess.bells) { P.bells = sess.bells; if (ac && sess.bells) for (let i = 0; i < sess.bellCount; i++) bowl(ac, bells(), ac.currentTime + 0.05 + i * 2.6, 261.9, 0.22) }
+    if (v.med) if (P.turn !== v.turn || P.ph !== !!v.phase) { P.turn = v.turn; P.ph = !!v.phase; $('ring').style.setProperty('--ph', (v.phase?.secs || 2) + 's'); $('ring').style.setProperty('--sz', v.phase ? 0.62 + 0.38 * v.phase.size : 1) }
+  } else if (P.state !== v.state) {
     if (v.state === 'rest') { tone(660); tone(990, 0.13, 0.25) }
     if (v.state === 'done') { tone(660); tone(880, 0.14); tone(1320, 0.28, 0.4) }
     P.state = v.state
   }
+  music?.duck(now < sess.quiet && !paused)
   setHum(paused || sess.done ? null : v.level, now < sess.quiet)
   const ok = !!v.ok && !paused
   if (P.ok !== ok) { P.ok = ok; stage.classList.toggle('ok', ok) }
   const breath = !!(sess.e?.breath && v.state === 'active' && !paused)
   if (P.breath !== breath) { P.breath = breath; stage.classList.toggle('breath', breath) }
-  put($('chip'), 'chip', paused ? 'Paused' : sess.done ? 'Done' : !cam ? 'Voice only' : !pose ? 'Loading' : v.blind && kind !== 'frame' ? 'Timing this one' : v.level != null && sess.steady.still ? 'Steady' : v.ok ? 'Tracking you' : feat?.seen ? 'Watching' : 'Looking for you')
+  put($('chip'), 'chip', paused ? 'Paused' : sess.done ? 'Done' : v.med ? v.left : !cam ? 'Voice only' : !pose ? 'Loading' : v.blind && kind !== 'frame' ? 'Timing this one' : v.level != null && sess.steady.still ? 'Steady' : v.ok ? 'Tracking you' : feat?.seen ? 'Watching' : 'Looking for you')
   const how = tr(sess.e?.how || ''), cue = sess.cue || note
   if (!cam) put($('blind'), 'blind', sess.done ? '' : how)
-  if (put($('cue'), 'cue', sess.done ? '' : !cam && how && cue.includes(how) ? '' : cue)) { $('cue').classList.toggle('long', P.cue.length > 110); again($('cue'), 'in') }
+  if (put($('cue'), 'cue', sess.done || v.phase ? '' : !cam && how && cue.includes(how) ? '' : cue)) { $('cue').classList.toggle('long', P.cue.length > 110); again($('cue'), 'in') }
 }
 function frame() {
   raf = requestAnimationFrame(frame)
@@ -1031,6 +1221,7 @@ function save(early) {
   const s = sess.results, e = { t, id: routine.id, n: routine.name, m: mins, p: [...new Set(s.map(r => r.p))], s }
   if (!sess.blindAll) e.cam = 1
   if (early) e.e = 1
+  if (planDay && !early && s.length * 2 >= routine.steps.length) e.pl = planDay // skipping through does not count
   store.set('log', JSON.stringify([...logs(), e].slice(-2000)))
   savedAt = t; syncDrive(true)
   return mins
@@ -1040,13 +1231,15 @@ function finish() {
   $('st-min').textContent = save()
   $('st-n').textContent = store.get('n'); $('st-streak').textContent = streak()
   for (const b of $('felt').children) b.setAttribute('aria-pressed', 'false')
+  const st = planDay && logs().at(-1)?.pl === planDay && planNow(); $('fin-plan').hidden = !st
+  if (st) $('fin-plan').textContent = st.finished ? 'You finished the whole plan. Well done!' : `Day ${+planDay.split(':')[1] + 1} of ${st.plan.days.length} done.`
   const best = sess.stillest, secs = Math.floor(best?.secs || 0)
-  $('st-still').hidden = !secs
+  $('felt-l').hidden = $('felt').hidden = !!routine.med; $('st-still').hidden = !secs
   if (secs) $('st-still').textContent = `Longest still stretch: ${secs} second${secs === 1 ? '' : 's'}, in ${best.name.toLowerCase()}.`
   // left against right: bars grow out from the middle with the sway on each side
-  const sides = sess.balance, cm = m => (m * 100).toFixed(1) + ' cm', wide = m => Math.min(100, Math.max(4, m * 2000)) + '%'
+  const sides = sess.balance || [], cm = m => (m * 100).toFixed(1) + ' cm', wide = m => Math.min(100, Math.max(4, m * 2000)) + '%'
   $('st-sides').hidden = !sides.length
-  $('st-sides').innerHTML = sides.map(s => `<div><p>${s.text}</p><div class="bar">${['left', 'right'].map(k => `<i${s.steadier === k ? ' class="best"' : ''}><u style="width:${wide(s[k])}"></u></i>`).join('')}<span>Left ${cm(s.left)}</span><span>Right ${cm(s.right)}</span></div></div>`).join('') + '<small>Average sway, estimated by the camera. Less is steadier.</small>'
+  $('st-sides').innerHTML = sides.map(s => `<div><p>${s.text}</p><div class="lr">${['left', 'right'].map(k => `<i${s.steadier === k ? ' class="best"' : ''}><u style="width:${wide(s[k])}"></u></i>`).join('')}<span>Left ${cm(s.left)}</span><span>Right ${cm(s.right)}</span></div></div>`).join('') + '<small>Average sway, estimated by the camera. Less is steadier.</small>'
   paint()
 }
 $('felt').onclick = e => {
@@ -1066,12 +1259,15 @@ async function begin(cam) {
       return
     }
   }
+  stopPreview(); musicOn = true; const track = playing()
+  if (TRACKS[track] && ac) { music ||= new Music(ac); music.duck(true); music.hold(false); music.start(track, volume()) }
+  $('music').hidden = !TRACKS[track]; $('music').setAttribute('aria-pressed', 'true'); stage.classList.toggle('med', !!routine.med); stage.classList.toggle('chain', !routine.med); $('ring').style.setProperty('--sz', 1)
   P = {}; done = false; paused = false; note = ''; offset = startedAt = performance.now(); feat = marks = null
   stage.classList.remove('paused', 'ok', 'breath'); setPause()
   $('segs').innerHTML = routine.steps.map(() => '<i><b></b></i>').join('')
   $('flip').hidden = !cam; cv.hidden = !cam; $('blind').hidden = cam; $('load').textContent = ''
   stage.classList.toggle('novid', !cam); $('ref').classList.remove('big'); refKey = ''
-  sess = new Session(routine, { say, blind: !cam, explain, steadySound: hum && voiceOn, tr, length: lineLength }); closeSheets()
+  sess = routine.med ? new Meditation(routine, { say, tr, length: lineLength }) : new Session(routine, { say, blind: !cam, explain, steadySound: hum && voiceOn, tr, length: lineLength }); closeSheets()
   cancelAnimationFrame(refRaf); refRaf = requestAnimationFrame(drawRef)
   document.body.classList.add('on'); setInert(true)
   try { lock = await navigator.wakeLock?.request('screen') } catch {}
@@ -1098,7 +1294,8 @@ async function begin(cam) {
 function stop() {
   // ended early: keep it if there is something worth keeping
   if (sess && !done && performance.now() - startedAt > 60000) { sess.record(); if (sess.results.length) save(true) }
-  cancelAnimationFrame(raf); cancelAnimationFrame(refRaf); clearInterval(timer); hush(); setHum(null)
+  cancelAnimationFrame(raf); cancelAnimationFrame(refRaf); clearInterval(timer); hush(); setHum(null); music?.stop(2)
+  if (bellOut) { const b = bellOut; bellOut = null; b.gain.setTargetAtTime(0, ac.currentTime, 0.5); setTimeout(() => b.disconnect(), 3000) }
   stream?.getTracks().forEach(t => t.stop()); stream = null; vid.srcObject = null
   try { lock?.release() } catch {} lock = null
   if (pose && !pose.detectForVideo.length) pose = null
@@ -1115,22 +1312,24 @@ $('end').onclick = $('fin-b').onclick = stop
 $('skip').onclick = () => { if (sess && !sess.done && sess.state) { hush(); sess.skip(clock()) } }
 $('pause').onclick = () => {
   if (!sess || sess.done) return
-  paused = !paused
-  if (paused) { pausedAt = performance.now(); hush() } else { offset += performance.now() - pausedAt; say(sess.cue || 'Carry on.') }
+  paused = !paused; music?.hold(paused || !musicOn)
+  if (paused) { pausedAt = performance.now(); hush() } else { offset += performance.now() - pausedAt; if (!routine.med && !sess.e?.med) say(sess.cue || 'Carry on.') }
   setPause()
 }
 function showVoice() {
-  $('voice-t').textContent = voiceOn ? 'Sound' : 'Muted'; $('voice').setAttribute('aria-pressed', voiceOn)
+  $('voice-t').textContent = voiceOn ? 'Voice' : 'Muted'; $('voice').setAttribute('aria-pressed', voiceOn)
   $('voice-i').setAttribute('d', voiceOn ? 'M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12' : 'M16 9l5 6M21 9l-5 6')
 }
 $('voice').onclick = () => { voiceOn = !voiceOn; store.set('voice', voiceOn ? '1' : '0'); if (!voiceOn) hush(); else unlock(); showVoice() }
 showVoice()
+let musicOn = true
+$('music').onclick = () => { musicOn = !musicOn; music?.hold(paused || !musicOn); $('music').setAttribute('aria-pressed', String(musicOn)) }
 $('flip').onclick = async () => { facing = facing === 'user' ? 'environment' : 'user'; try { await openCamera() } catch { facing = facing === 'user' ? 'environment' : 'user'; try { await openCamera() } catch {} } }
 document.addEventListener('visibilitychange', async () => { if (document.hidden) setHum(null); if (!document.hidden && sess) { try { lock = await navigator.wakeLock?.request('screen') } catch {} } })
 
 // start: last, because it uses everything above
-showLib(); showTab('practice'); showDrive()
-if (!top) $('files').hidden = $('gd').hidden = true // downloads and sign-in do not work inside another page
+showLib(); showTab('practice'); showDrive(); showRemind()
+if (!top) $('files').hidden = $('gd').hidden = $('rm-f').hidden = true // downloads and sign-in do not work inside another page
 const back = drive?.back(location.hash)
 if (back) {
   history.replaceState(null, '', location.pathname) // the token must not stay in the address

@@ -42,8 +42,12 @@ Sthira (Sanskrit for "steady") watches your pose through the camera, counts reps
 - No server and no account. Pose tracking runs on your device, and video never leaves it.
 - Works in Chrome and Safari on phone, iPad and laptop.
 - A session library of 13 templates, filtered by focus: full body, back and belly, core and strength, hips and legs, balance, shoulders and neck, calm. Each can run short, normal or long.
-- A builder for your own sessions: pick from 28 poses, set reps or seconds, reorder, save.
+- A builder for your own sessions: mix any of the 28 poses with any meditation, set reps, seconds or minutes, reorder, save.
+- Meditation: breath awareness, body scan, loving kindness, yoga nidra, four breathing practices and a silent timer, 2 to 45 minutes, guided in English and Hindi.
+- Background sound for yoga and meditation: tanpura, flute, singing bowls, pads, rain and ocean, made on the device, so there is nothing to license and it works offline. Or play your own Spotify, Apple Music or YouTube Music app and let Sthira talk over it.
 - Progress: minutes per week, days against your goal, and for camera-tracked poses how depth, stillness, time in the pose and corrections change over time. A change is only reported after 6 sessions and when it is bigger than camera error.
+- Plans of 10 to 21 days, one short session a day. Missing a day breaks nothing.
+- A daily reminder through your own calendar.
 - A suggested session each day, with the reason.
 - Your data stays yours: back up to a file, export a spreadsheet, or keep a copy in your own Google Drive once the site owner [turns it on](docs/google-drive.md). There is no Sthira server. See [privacy](https://sush0408.github.io/Sthira/privacy.html).
 - English and Hindi (हिन्दी), spoken and on screen. The Hindi is a draft: corrections are very welcome.
@@ -97,6 +101,9 @@ Run the tests with `node --test test/*.test.mjs` (Node 22 or newer).
 - `coach.js`: joint-angle maths, the routines and the session engine. It has no DOM code, so it can be tested under Node.
 - `steady.js`: the steadiness measure (sway of the shoulders and hips) and the Steady Sound drone. Add `steady: true` to a hold pose to use it. It also compares left with right for poses that have `sides`.
 - `progress.js`: practice log format, merging two copies, trends and suggestions. Plain logic, no browser code.
+- `plans.js`: the plans and the calendar reminder. To add a plan, add an entry to `PLANS` and its Hindi to `hi.js`.
+- `meditate.js`: meditation scripts and the engine that times them. To add one, add an entry to `MEDITATIONS`, its Hindi to `hi.js`, and rebuild the voice.
+- `music.js`: the background music, built with Web Audio.
 - `drive.js` and `config.js`: optional Google Drive backup.
 - `vendor/` and `model/`: MediaPipe Pose Landmarker (see `NOTICE.md`).
 
