@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { PLANS, daySession, planStatus, calendarLink, calendarFile, validTime } from '../plans.js'
+import { PLANS, planFor, daySession, planStatus, calendarLink, calendarFile, validTime } from '../plans.js'
 import { buildRoutine, TEMPLATES } from '../coach.js'
 import { isMed } from '../meditate.js'
 import { cleanData, merge } from '../progress.js'
@@ -39,3 +39,6 @@ test('the reminder starts at the next such time and repeats daily', () => {
   assert.ok(validTime('07:00') && !validTime('7:00') && !validTime('24:00') && !validTime(''))
 })
 test('plans are fully in Hindi', () => { const m = new Set(); for (const p of PLANS) for (const t of [p.name, p.desc, p.level, 'Day 3 of 14 done.', 'Day 3 done. Want a little more?', '14 days']) hi(t, m); assert.deepEqual([...m], []) })
+test('the three questions always lead to a plan, and never start a beginner on the hard one', () => {
+  for (const why of ['start', 'back', 'calm', 'strong', 'x']) for (const level of ['new', 'some', 'often']) { const p = PLANS.find(p => p.id === planFor(why, level)); assert.ok(p); if (level === 'new') assert.equal(p.level, 'Beginner') }
+})

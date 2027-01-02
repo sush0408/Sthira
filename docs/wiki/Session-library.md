@@ -37,6 +37,8 @@ In the builder, **Add a pose** and **Add a meditation** can be used in any order
 
 ## Plans
 
+Not sure which one? Tap **New here?** on the Practice tab and answer three questions.
+
 A plan gives you one short session a day. Start one from the Practice tab and the next day's session takes the top card. Miss a day and it simply waits. A session you end early or mostly skip does not count as a day.
 
 Settings > **Daily reminder** adds a repeating entry to your calendar.

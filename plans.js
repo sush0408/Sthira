@@ -17,6 +17,8 @@ export const PLANS = [
     desc: 'Three weeks that build up the legs, core and balance, with an easy day after each hard one. Best once the basic poses feel familiar.',
     days: [['stand', 1], ['core', 0.7], ['backcare', 0.7], ['balance', 0.7], ['hips', 0.7], ['med-breath', 5], ['sun', 1], ['core', 1], ['floor', 1], ['balance', 1], ['hips', 1], ['med-body', 10], ['sun', 1.4], ['core', 1], ['backcare', 1], ['balance', 1], ['deephips', 1], ['med-box', 3], ['sunflow', 1], ['core', 1.4], ['winddown', 1]] }
 ]
+// Someone new who wants strength learns the basic shapes first.
+export const planFor = (why, level) => why === 'strong' && level === 'new' ? 'start' : why === 'start' && level === 'often' ? 'strong' : findPlan(why) ? why : 'start'
 export const findPlan = id => PLANS.find(p => p.id === id)
 export const daySession = ([id]) => (isMed(id) ? MEDITATIONS : TEMPLATES).find(d => d.id === id)
 const sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateString()

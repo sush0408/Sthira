@@ -298,7 +298,9 @@ const D = {
   'Time': 'समय',
   'Google Calendar': 'Google कैलेंडर',
   'Other calendar': 'दूसरा कैलेंडर',
-  'Nothing here yet.': 'अभी कुछ नहीं है।', 'Add a pose or a meditation below.': 'नीचे से आसन या ध्यान जोड़ें।', 'Add a meditation': 'ध्यान जोड़ें', 'Meditation': 'ध्यान', 'Mix poses and meditation': 'आसन और ध्यान साथ मिलाएँ'
+  'Nothing here yet.': 'अभी कुछ नहीं है।', 'Add a pose or a meditation below.': 'नीचे से आसन या ध्यान जोड़ें।', 'Add a meditation': 'ध्यान जोड़ें', 'Meditation': 'ध्यान', 'Mix poses and meditation': 'आसन और ध्यान साथ मिलाएँ',
+  // pause screen and welcome
+  'Previous step': 'पिछला चरण', 'End session': 'सत्र समाप्त करें', 'New here?': 'यहाँ नए हैं?', 'Answer three questions and get a plan that fits you.': 'तीन सवालों के जवाब दें और अपने लिए सही योजना पाएँ।', 'Find your plan': 'अपनी योजना चुनें', 'What would you like most?': 'आप सबसे ज़्यादा क्या चाहते हैं?', 'Learn yoga': 'योग सीखना', 'Ease my back': 'पीठ को आराम', 'Calm and sleep': 'शांति और नींद', 'Get stronger': 'ताकत बढ़ाना', 'How much yoga have you done?': 'आपने कितना योग किया है?', 'A little': 'थोड़ा', 'A lot': 'बहुत', 'How many days a week?': 'हफ़्ते में कितने दिन?', 'If you are pregnant, recovering from an injury or surgery, or have a heart condition, ask your doctor which poses are right for you.': 'अगर आप गर्भवती हैं, चोट या ऑपरेशन से उबर रहे हैं, या दिल की बीमारी है, तो डॉक्टर से पूछें कि कौन से आसन आपके लिए सही हैं।', 'See my plan': 'मेरी योजना दिखाएँ'
 }
 const lower = Object.fromEntries(Object.entries(D).map(([k, v]) => [k.toLowerCase(), v]))
 

@@ -102,6 +102,8 @@ details>div{padding:0 16px 16px}
 .ghost:disabled{opacity:.5}
 
 /* plans */
+#hello{margin-top:16px}#hello .go{font-size:28px;line-height:1;color:var(--soft)}
+.seg.two{display:grid;grid-template-columns:1fr 1fr}
 .mico .fig{width:50px;height:auto}.mico .fig path{stroke:var(--ink)}.mico .fig .solid{fill:var(--ink)}.mico .fig .far{stroke:light-dark(#a89c8d,#857867)}
 .bar{display:block;height:6px;border-radius:3px;background:var(--fill);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--sun)}
 .pday{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;border:0;border-top:1px solid var(--line);background:transparent;padding:6px 0;text-align:left;line-height:1.25}
@@ -278,8 +280,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #card small{font-size:16px;font-weight:600;color:#f6b21b}
 #card b{font-size:clamp(36px,10vmin,64px);line-height:1.05}
 #card span{font-size:18px;opacity:.85}
-#veil{position:absolute;inset:0;display:grid;place-content:center;background:#160d05cc;font-size:34px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .25s}
+#veil{position:absolute;inset:0;display:grid;place-content:center;background:#160d05f2;font-size:34px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .25s}
 #stage.paused #veil{opacity:1}
+#veil{justify-items:center;gap:18px;text-align:center}
+#veil div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 16px;visibility:hidden}#stage.paused #veil div{visibility:visible;pointer-events:auto}
+#veil button{min-height:52px;padding:0 22px;border-radius:14px;border:1px solid #fff8e899;background:#160d05;color:#fff8e8;font-size:17px}#veil button[hidden]{display:none}
+#veil #v-go{background:#f6b21b;color:#20140a;border-color:#f6b21b}
 #fin{position:absolute;inset:0;display:none;overflow:hidden auto;place-content:safe center center;justify-items:center;text-align:center;gap:10px;padding:24px;background:#160d05;text-shadow:none}
 #stage[data-kind=done] #fin{display:grid;animation:rise .5s var(--ease)}
 #fin .tick{position:relative;width:132px;height:132px}
@@ -337,6 +343,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
     <div class="hrow"><h1>Sthira</h1><button id="lang" lang="hi">हिन्दी</button></div>
     <button id="today"></button>
     <div id="days" class="days"></div>
+    <button id="hello" class="mrow" hidden><span class="grow"><b>New here?</b><span class="small">Answer three questions and get a plan that fits you.</span></span><span class="go" aria-hidden="true">›</span></button>
     <h2>Plans</h2>
     <div id="plans" class="mlist"></div>
     <h2>Session library</h2>
@@ -444,6 +451,21 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   <div class="foot"><div class="cta"><button id="go-cam">Start with camera</button><button id="go-voice" class="ghost">Voice only</button></div><p id="msg" role="status"></p></div>
 </div></div>
 
+<div class="sheet" id="sh-hello"><div class="panel" role="dialog" aria-modal="true" aria-label="Find your plan">
+  <button class="x" data-close aria-label="Close">×</button>
+  <div class="body">
+    <h2>Find your plan</h2>
+    <span class="f" id="h-why-l">What would you like most?</span>
+    <div class="seg two" id="h-why" role="radiogroup" aria-labelledby="h-why-l"></div>
+    <span class="f" id="h-lvl-l">How much yoga have you done?</span>
+    <div class="seg" id="h-lvl" role="radiogroup" aria-labelledby="h-lvl-l"></div>
+    <span class="f" id="h-days-l">How many days a week?</span>
+    <div class="seg" id="h-days" role="radiogroup" aria-labelledby="h-days-l"></div>
+    <p class="small soft">If you are pregnant, recovering from an injury or surgery, or have a heart condition, ask your doctor which poses are right for you.</p>
+  </div>
+  <div class="foot"><div class="cta"><button id="h-go">See my plan</button></div></div>
+</div></div>
+
 <div class="sheet" id="sh-plan"><div class="panel" role="dialog" aria-modal="true" aria-label="Plan">
   <button class="x" data-close aria-label="Close">×</button>
   <div class="body" id="p-body"></div>
@@ -494,7 +516,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
     </div>
   </div>
   <div id="card"><small id="card-n"></small><b id="card-t"></b><span id="card-s"></span></div>
-  <div id="veil" aria-hidden="true">Paused</div>
+  <div id="veil" role="group" aria-label="Paused"><span>Paused</span><div><button id="v-go">Resume</button><button id="v-back">Previous step</button><button id="v-end">End session</button></div></div>
   <div id="fin">
     <div class="tick"><i style="--a:0deg"></i><i style="--a:45deg"></i><i style="--a:90deg"></i><i style="--a:135deg"></i><i style="--a:180deg"></i><i style="--a:225deg"></i><i style="--a:270deg"></i><i style="--a:315deg"></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M30 52l14 14 27-30"/></svg></div>
     <b>Session done</b>
@@ -519,7 +541,7 @@ import { VoicePack } from './voice.js'
 import { cleanData, merge, toCSV, summary, balance, trends, say as sayTrend, suggest, weekLine } from './progress.js'
 import { Drive } from './drive.js'
 import { MEDITATIONS, Meditation, buildMeditation, isMed } from './meditate.js'
-import { PLANS, findPlan, daySession, planStatus, calendarLink, calendarFile, validTime } from './plans.js'
+import { PLANS, findPlan, planFor, daySession, planStatus, calendarLink, calendarFile, validTime } from './plans.js'
 import { Music, TRACKS, APPS, bowl, cleanLink } from './music.js'
 import { GOOGLE_CLIENT_ID } from './config.js'
 {
@@ -570,6 +592,7 @@ function showToday() {
     $('today').dataset.id = def.id
     $('today').innerHTML = `${figureSVG(def.cover)}<span>${st?.finished ? 'Plan finished. What next?' : st ? `Day ${st.next} done. Want a little more?` : 'Suggested for you'}</span><b>${esc(def.name)}</b><span>${r.mins} min · ${r.steps.length} steps</span><span>${esc(why)}</span><em>Open</em>`
   }
+  $('hello').hidden = log.length > 0 || !!st
   $('plans').innerHTML = PLANS.map(p => { const on = st?.plan === p; return `<button class="mrow" data-id="${p.id}"><span class="mico" aria-hidden="true">${figureSVG(p.cover)}</span><span class="grow"><b>${p.name}</b><span class="small">${on ? (st.finished ? 'Finished' : `${st.done.size} of ${p.days.length} days done`) : `${p.days.length} days · ${p.level}`}</span>${on ? `<span class="bar"><i style="width:${Math.round(st.done.size / p.days.length * 100)}%"></i></span>` : ''}</span></button>` }).join('')
   $('days').innerHTML = s.week.map(d => `<div>${esc(date(d.from, { weekday: 'narrow' }))}<i class="${d.min ? 'on' : ''}${d.today ? ' now' : ''}" role="img" aria-label="${esc(date(d.from, { weekday: 'long' }))}: ${d.min} min">${d.min || ''}</i></div>`).join('')
 }
@@ -617,6 +640,13 @@ function openDay(p, i) {
   cur = daySession(d); scale = isMed(cur.id) ? 1 : d[1]; planMins = isMed(cur.id) ? d[1] : 0
   planDay = on ? p.id + ':' + i : null // looking at a day of a plan that was not started is only practice
   closeSheets(); showDetail(); $('d-body').scrollTop = 0; openSheet('sh-detail'); if (recorded() && voiceOn) rec.load().catch(() => {})
+}
+// three questions, one plan
+const chosen = id => $(id).querySelector(':checked').value
+$('hello').onclick = () => openSheet('sh-hello')
+$('h-go').onclick = () => {
+  goal = +chosen('h-days'); store.set('goal', goal); const g = $('goal').querySelector(`[value="${goal}"]`); if (g) g.checked = true
+  plan = findPlan(planFor(chosen('h-why'), chosen('h-lvl'))); closeSheets(); showPlan(); $('p-body').scrollTop = 0; openSheet('sh-plan')
 }
 $('plans').addEventListener('click', e => { const b = e.target.closest('.mrow'); if (b) { plan = findPlan(b.dataset.id); showPlan(); $('p-body').scrollTop = 0; openSheet('sh-plan') } })
 $('p-body').addEventListener('click', e => { const b = e.target.closest('.pday'); if (b) openDay(plan, +b.dataset.d) })
@@ -924,6 +954,9 @@ async function syncDrive(quiet) {
 }
 $('gd-go').onclick = () => { note2(''); syncDrive() }
 $('gd-off').onclick = async () => { await drive.disconnect(); store.set('gd', ''); showDrive(); note2('Disconnected. The file stays in your Drive.') }
+seg('h-why', 'hwhy', [['start', 'Learn yoga'], ['back', 'Ease my back'], ['calm', 'Calm and sleep'], ['strong', 'Get stronger']], 'start')
+seg('h-lvl', 'hlvl', [['new', 'None'], ['some', 'A little'], ['often', 'A lot']], 'new')
+seg('h-days', 'hdays', [2, 3, 4, 5, 7].map(n => [String(n), String(n)]), String(goal))
 seg('goal', 'goal', [2, 3, 4, 5, 7].map(n => [String(n), String(n)]), String(goal))
 $('goal').onchange = e => { goal = +e.target.value; store.set('goal', goal) }
 $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.tab) }
@@ -1299,7 +1332,7 @@ function stop() {
   stream?.getTracks().forEach(t => t.stop()); stream = null; vid.srcObject = null
   try { lock?.release() } catch {} lock = null
   if (pose && !pose.detectForVideo.length) pose = null
-  sess = null; stage.classList.remove('intro'); P.intro = false // or the hidden intro would still catch taps
+  sess = null; paused = false; stage.classList.remove('intro', 'paused'); P.intro = false // or the hidden intro would still catch taps
   document.body.classList.remove('on'); setInert(false); refresh()
 }
 function setPause() {
@@ -1308,11 +1341,15 @@ function setPause() {
 }
 $('go-cam').onclick = () => begin(true)
 $('go-voice').onclick = () => begin(false)
-$('end').onclick = $('fin-b').onclick = stop
+$('fin-b').onclick = $('v-end').onclick = stop
+// End asks first, by pausing, unless the session has barely begun
+$('end').onclick = () => { if (!sess || sess.done || !sess.state || performance.now() - startedAt < 15000) return stop(); if (!paused) $('pause').click(); $('v-go').focus() }
+$('v-go').onclick = () => $('pause').click()
+$('v-back').onclick = () => { if (!sess?.canGoBack) return; $('pause').click(); hush(); sess.goBack(clock()) }
 $('skip').onclick = () => { if (sess && !sess.done && sess.state) { hush(); sess.skip(clock()) } }
 $('pause').onclick = () => {
   if (!sess || sess.done) return
-  paused = !paused; music?.hold(paused || !musicOn)
+  paused = !paused; music?.hold(paused || !musicOn); $('v-back').hidden = !sess.canGoBack
   if (paused) { pausedAt = performance.now(); hush() } else { offset += performance.now() - pausedAt; if (!routine.med && !sess.e?.med) say(sess.cue || 'Carry on.') }
   setPause()
 }
@@ -1325,7 +1362,32 @@ showVoice()
 let musicOn = true
 $('music').onclick = () => { musicOn = !musicOn; music?.hold(paused || !musicOn); $('music').setAttribute('aria-pressed', String(musicOn)) }
 $('flip').onclick = async () => { facing = facing === 'user' ? 'environment' : 'user'; try { await openCamera() } catch { facing = facing === 'user' ? 'environment' : 'user'; try { await openCamera() } catch {} } }
-document.addEventListener('visibilitychange', async () => { if (document.hidden) setHum(null); if (!document.hidden && sess) { try { lock = await navigator.wakeLock?.request('screen') } catch {} } })
+document.addEventListener('visibilitychange', async () => {
+  // a call or another app on a phone: wait for the person. Meditation goes on, as it needs no screen.
+  if (document.hidden && matchMedia('(pointer:coarse)').matches && sess?.state && !sess.done && !paused && !sess.viewAt(clock()).med) $('pause').click()
+  if (document.hidden) setHum(null); if (!document.hidden && sess) { try { lock = await navigator.wakeLock?.request('screen') } catch {} } })
+
+// The phone's Back button closes what is open instead of leaving the app. One extra history entry stands in for 'something is open'.
+let guard = false, leaving = false, guardT = 0
+const onTop = () => document.body.classList.contains('on') ? 'session' : document.querySelector('.sheet.open') ? 'sheet' : $('t-practice').hidden ? 'tab' : ''
+function watchBack() {
+  if (!top) return
+  clearTimeout(guardT); const open = !!onTop()
+  if (open && !guard && !leaving) { guard = true; history.pushState({ yc: 1 }, '') }
+  // wait a little before taking it away: one sheet often closes as the next opens
+  if (!open && guard) guardT = setTimeout(() => { if (!onTop() && guard) { guard = false; leaving = true; history.back() } }, 500)
+}
+addEventListener('popstate', () => {
+  if (leaving) { leaving = false; return watchBack() }
+  if (!guard) return
+  guard = false; const t = onTop()
+  if (t === 'sheet') closeSheets([...document.querySelectorAll('.sheet.open')].at(-1))
+  else if (t === 'tab') showTab('practice')
+  else if (t === 'session') { if (!paused) $('end').click() }
+  watchBack()
+})
+new MutationObserver(watchBack).observe(document.body, { attributes: true, attributeFilter: ['class'] })
+for (const el of [...document.querySelectorAll('.sheet'), $('t-practice')]) new MutationObserver(watchBack).observe(el, { attributes: true, attributeFilter: ['class', 'hidden'] })
 
 // start: last, because it uses everything above
 showLib(); showTab('practice'); showDrive(); showRemind()

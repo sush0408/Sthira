@@ -10,7 +10,7 @@ Tracked as [milestones](https://github.com/sush0408/Sthira/milestones) and [issu
 
 Also open, without a date: better reference figures.
 
-Recently done: plans, daily reminder, meditation, background music, progress tracking, file backup and spreadsheet export, a three-tab layout, sun salutation flow, six more poses, sharing and backup links, practice history, an accessibility pass, engine tests and automatic deploys.
+Recently done: plan finder, pause screen, plans, daily reminder, meditation, background music, progress tracking, file backup and spreadsheet export, a three-tab layout, sun salutation flow, six more poses, sharing and backup links, practice history, an accessibility pass, engine tests and automatic deploys.
 
 ## Where help is most useful
 

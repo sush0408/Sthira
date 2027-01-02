@@ -48,3 +48,13 @@ test('left against right still works when a meditation ends the session, but is 
   for (let now = 200; !s.done; now += 200) s.tick(now, null)
   assert.equal(s.balance[0].steadier, 'left'); assert.ok(!said.some(t => t.includes('steadier')))
 })
+test('going back repeats the step before and keeps what was done', () => {
+  const s = new Session(buildRoutine(def([['reach', 20], ['med-calm', 2], ['rest', 30]])), { say: () => {}, blind: true, explain: 'never' }); let now = 0; s.start(0)
+  const until = f => { while (!f()) { now += 200; assert.ok(now < 1e6); s.tick(now, null) } }
+  assert.equal(s.canGoBack, false); s.goBack(now); assert.equal(s.i, 0)
+  until(() => s.i === 1 && s.sub?.el > 20000); s.goBack(now); assert.equal(s.e.id, 'reach'); assert.equal(s.results.filter(r => r.m).length, 1)
+  until(() => s.i === 2); assert.equal(s.canGoBack, true); until(() => s.done); assert.equal(s.canGoBack, false); assert.deepEqual(s.results.map(r => r.p), ['reach', 'seatedbreath', 'reach', 'seatedbreath', 'rest'])
+})
+test('going back from the camera check returns to the meditation before it', () => {
+  const s = new Session(buildRoutine(def([['med-calm', 2], ['reach', 20]])), { say: () => {}, blind: false, explain: 'never' }); s.start(0); s.skip(100); assert.equal(s.state, 'frame'); s.goBack(200); assert.ok(s.e.med)
+})

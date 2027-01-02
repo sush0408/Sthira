@@ -454,6 +454,9 @@ export class Session {
     this.setupBy = this.quiet + 20000
   }
   skip(now) { if (!this.done) { this.record(); this.goto(this.state === 'frame' ? this.startAt : this.i + 1, now) } }
+  // Back to the step before, to do it again. What was done so far is kept.
+  get canGoBack() { return !this.done && (this.state === 'frame' ? this.startAt : this.i) > 0 }
+  goBack(now) { if (this.canGoBack) { this.record(); this.goto((this.state === 'frame' ? this.startAt : this.i) - 1, now) } }
   // Keeps what happened in the current step. p pose, b other side, r reps, g goal, d done, x tracked by camera,
   // f % of the time in the pose, v middle measurement in degrees, s longest still stretch in seconds, c corrections.
   record() {

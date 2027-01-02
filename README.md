@@ -47,6 +47,8 @@ Sthira (Sanskrit for "steady") watches your pose through the camera, counts reps
 - Background sound for yoga and meditation: tanpura, flute, singing bowls, pads, rain and ocean, made on the device, so there is nothing to license and it works offline. Or play your own Spotify, Apple Music or YouTube Music app and let Sthira talk over it.
 - Progress: minutes per week, days against your goal, and for camera-tracked poses how depth, stillness, time in the pose and corrections change over time. A change is only reported after 6 sessions and when it is bigger than camera error.
 - Plans of 10 to 21 days, one short session a day. Missing a day breaks nothing.
+- A plan finder for new people: three questions, one plan.
+- Pause screen with resume, previous step and end. On a phone, Back closes what is open, and a call pauses the session.
 - A daily reminder through your own calendar.
 - A suggested session each day, with the reason.
 - Your data stays yours: back up to a file, export a spreadsheet, or keep a copy in your own Google Drive once the site owner [turns it on](docs/google-drive.md). There is no Sthira server. See [privacy](https://sush0408.github.io/Sthira/privacy.html).
